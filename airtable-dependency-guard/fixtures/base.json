@@ -1,0 +1,72 @@
+{
+  "tables": [
+    {
+      "id": "tblA",
+      "name": "Orders",
+      "fields": [
+        { "id": "fldName", "name": "Name", "type": "singleLineText" },
+        {
+          "id": "fldState",
+          "name": "State",
+          "type": "singleSelect",
+          "options": { "choices": [{ "id": "sel1", "name": "Open" }] }
+        },
+        {
+          "id": "fldLabel",
+          "name": "Label",
+          "type": "formula",
+          "options": { "formula": "{Name} & {fldState} & '{Ignored}'" }
+        },
+        {
+          "id": "fldBack",
+          "name": "Items",
+          "type": "multipleRecordLinks",
+          "options": { "linkedTableId": "tblB" }
+        }
+      ]
+    },
+    {
+      "id": "tblB",
+      "name": "Items",
+      "fields": [
+        { "id": "fldOther", "name": "Name", "type": "number" },
+        {
+          "id": "fldLink",
+          "name": "Order",
+          "type": "multipleRecordLinks",
+          "options": { "linkedTableId": "tblA" }
+        },
+        {
+          "id": "fldLookup",
+          "name": "Title",
+          "type": "multipleLookupValues",
+          "options": {
+            "recordLinkFieldId": "fldLink",
+            "fieldIdInLinkedTable": "fldLabel"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tblC",
+      "name": "Summary",
+      "fields": [
+        {
+          "id": "fldItems",
+          "name": "Items",
+          "type": "multipleRecordLinks",
+          "options": { "linkedTableId": "tblB" }
+        },
+        {
+          "id": "fldRoll",
+          "name": "Titles",
+          "type": "rollup",
+          "options": {
+            "recordLinkFieldId": "fldItems",
+            "fieldIdInLinkedTable": "fldLookup"
+          }
+        }
+      ]
+    }
+  ]
+}

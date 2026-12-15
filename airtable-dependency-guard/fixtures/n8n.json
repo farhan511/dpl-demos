@@ -1,0 +1,30 @@
+{
+  "name": "Sync",
+  "nodes": [
+    {
+      "id": "a",
+      "name": "Read",
+      "type": "n8n-nodes-base.airtable",
+      "parameters": {
+        "table": { "value": "tblA" },
+        "filterByFormula": "{State}='Open'"
+      }
+    },
+    {
+      "id": "b",
+      "name": "Write",
+      "parameters": {
+        "table": "Items",
+        "columns": { "value": { "Name": "={{ $('Read').item.json.Name }}" } }
+      }
+    },
+    {
+      "id": "c",
+      "name": "Check",
+      "parameters": {
+        "conditions": [{ "leftValue": "={{ $json[$vars.key] }}" }]
+      }
+    }
+  ],
+  "connections": { "Read": { "main": [[{ "node": "Check" }]] } }
+}

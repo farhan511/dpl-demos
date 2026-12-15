@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Airtable Dependency Guard: live demo (n8n and Make)</title>
+<meta name="description" content="Live demo of Airtable Dependency Guard: the real analysis engine running in your browser on a sample Airtable base, an n8n workflow and a Make blueprint.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/demo.css">
+</head>
+<body>
+<div class="banner" role="note">
+  <strong>Live demo: the real analysis engine running in your browser.</strong>
+  <p>Airtable Dependency Guard is a command-line tool. This page runs its schema, formula and workflow analysis and its Markdown, HTML and JSON report writers on the sample base and the sample n8n workflow and Make blueprint that ship with it. Everything is local to this page: no Airtable account, no token, nothing uploaded. The CLI's optional live schema download is not part of the demo. The bundled engine file is minified.</p>
+</div>
+<main>
+  <h1>Airtable Dependency Guard</h1>
+  <p class="lead">See what breaks in your n8n workflows and Make scenarios before you rename or delete an Airtable table or field. Edit the planned changes (or use the change builder), and the dependency paths update.</p>
+
+  <div class="grid">
+    <section class="card" aria-labelledby="h-in">
+      <h2 id="h-in">1. Inputs (sample files)</h2>
+      <label for="schema">Airtable schema (Metadata API tables response)</label>
+      <textarea id="schema" spellcheck="false"></textarea>
+      <div class="row2">
+        <div><label class="chk"><input type="checkbox" id="use-n8n" checked> n8n workflow</label><textarea id="n8n" spellcheck="false" aria-label="n8n workflow JSON"></textarea></div>
+        <div><label class="chk"><input type="checkbox" id="use-make" checked> Make blueprint</label><textarea id="make" spellcheck="false" aria-label="Make blueprint JSON"></textarea></div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="h-ch">
+      <h2 id="h-ch">2. Planned changes</h2>
+      <div class="row2">
+        <div><label for="b-item">Table or field</label><select id="b-item"></select></div>
+        <div><label for="b-kind">Change</label><select id="b-kind"><option>delete</option><option>rename</option><option>type</option><option>options</option></select></div>
+      </div>
+      <label for="b-to">New value (optional, shown in the report)</label>
+      <input id="b-to" type="text" placeholder="e.g. Jobs">
+      <button class="small" id="b-add" type="button">Add change</button>
+      <button class="small" id="b-reset" type="button">Reset to the shipped example</button>
+      <label for="changes">Changes (JSON array, same format as the CLI's --changes file)</label>
+      <textarea id="changes" spellcheck="false" style="min-height:130px"></textarea>
+      <p class="note">Types and choice edits only produce warnings; deletes and name-based renames are breaking. Each change is assessed on its own against the baseline.</p>
+    </section>
+  </div>
+
+  <section class="card" aria-labelledby="h-out">
+    <h2 id="h-out">3. Result</h2>
+    <div id="summary" role="status" aria-live="polite"></div>
+    <div class="tabs" role="tablist" aria-label="Report format">
+      <button role="tab" id="t-findings" aria-selected="true" data-tab="findings">Findings</button>
+      <button role="tab" id="t-markdown" aria-selected="false" data-tab="markdown">Markdown</button>
+      <button role="tab" id="t-html" aria-selected="false" data-tab="html">HTML</button>
+      <button role="tab" id="t-json" aria-selected="false" data-tab="json">JSON</button>
+    </div>
+    <div id="panel"></div>
+  </section>
+
+  <section class="card" aria-labelledby="h-media">
+    <h2 id="h-media">Real captures of the command-line tool</h2>
+    <p class="note" style="margin-top:0">Recorded from the actual CLI on the same sample files.</p>
+    <div class="gallery" id="gallery"></div>
+    <h3>Product video</h3>
+    <video controls preload="none" aria-label="Airtable Dependency Guard product video"><source src="media/airtable-flow.mp4" type="video/mp4"></video>
+  </section>
+</main>
+<footer>Demo by Dot Tech Solution. This is static analysis of the exports you supply: a clean report covers only references found in them.</footer>
+<script src="engine.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
