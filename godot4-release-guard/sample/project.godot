@@ -1,0 +1,14 @@
+; Engine configuration file.
+; Sample project for testing Release Guard. It contains planted problems on purpose.
+
+config_version=5
+
+[application]
+
+config/name="Lantern Run (Release Guard sample)"
+run/main_scene="res://scenes/main.tscn"
+config/icon="res://icon.svg"
+
+[autoload]
+
+GameState="*res://scripts/game_state.gd"

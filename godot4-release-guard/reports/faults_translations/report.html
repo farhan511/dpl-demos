@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Release Guard report: Faults Translations</title>
+<style>
+body { font-family: system-ui, sans-serif; margin: 2rem; color: #1d1f24; }
+h1 span { padding: 0.1em 0.5em; border-radius: 4px; color: #fff; }
+.pass { background: #23784a; } .fail { background: #b3261e; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+th, td { border: 1px solid #d0d4dc; padding: 0.35rem 0.5rem; text-align: left; vertical-align: top; }
+th { background: #f1f3f6; }
+tr.error td:first-child { color: #b3261e; font-weight: 600; }
+tr.warning td:first-child { color: #8a5a00; font-weight: 600; }
+tr.info td:first-child { color: #2b5797; }
+code { font-size: 0.85rem; word-break: break-all; }
+</style>
+</head>
+<body>
+<h1>Release Guard report <span class="fail">FAIL</span></h1>
+<ul>
+<li>Project: Faults Translations</li>
+<li>Godot: 4.3-stable (official)</li>
+<li>Generated: 2026-12-15T00:09:23Z</li>
+<li>Files scanned: 14</li>
+<li>Errors: 7, warnings: 1, info: 0</li>
+</ul>
+<table><thead><tr><th>Severity</th><th>Check</th><th>Code</th><th>Location</th><th>Message</th></tr></thead><tbody>
+<tr class="error"><td>error</td><td>translations</td><td>missing_translation</td><td><code>res://locale/po/de.po</code></td><td>Key &quot;OPTIONS&quot; is missing for locale &quot;de&quot;.</td></tr>
+<tr class="error"><td>error</td><td>translations</td><td>missing_translation</td><td><code>res://locale/po/de.po</code></td><td>Key &quot;QUIT&quot; is missing for locale &quot;de&quot;.</td></tr>
+<tr class="error"><td>error</td><td>translations</td><td>missing_translation</td><td><code>res://locale/po/fr.po:8</code></td><td>Key &quot;QUIT&quot; has no text for locale &quot;fr&quot;.</td></tr>
+<tr class="error"><td>error</td><td>translations</td><td>missing_translation</td><td><code>res://locale/po/fr.po:12</code></td><td>Key &quot;OPTIONS&quot; has no text for locale &quot;fr&quot;.</td></tr>
+<tr class="error"><td>error</td><td>translations</td><td>missing_translation</td><td><code>res://locale/semi.csv:2</code></td><td>Key &quot;OK&quot; has no text for locale &quot;de&quot;.</td></tr>
+<tr class="error"><td>error</td><td>translations</td><td>missing_translation</td><td><code>res://locale/ui.csv:3</code></td><td>Key &quot;BYE&quot; has no text for locale &quot;fr&quot;.</td></tr>
+<tr class="error"><td>error</td><td>translations</td><td>missing_translation</td><td><code>res://locale/ui.csv:7</code></td><td>Key &quot;EMPTY_EN&quot; has no text for locale &quot;en&quot;.</td></tr>
+<tr class="warning"><td>warning</td><td>translations</td><td>unknown_translation_key</td><td><code>res://scripts/ui.gd:6</code></td><td>tr(&quot;NOT_A_KEY&quot;) uses a key that is in no translation table, so every locale shows the raw key.</td></tr>
+</tbody></table>
+</body>
+</html>

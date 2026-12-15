@@ -1,0 +1,140 @@
+{
+  "tool": "Release Guard",
+  "version": "1.0.0",
+  "godot_version": "4.3-stable (official)",
+  "project": "Faults References",
+  "generated_at": "2026-12-15T00:09:22Z",
+  "result": "fail",
+  "summary": {
+    "errors": 12,
+    "warnings": 2,
+    "infos": 0,
+    "files_scanned": 14
+  },
+  "checks": [
+    "references",
+    "unused_assets",
+    "translations",
+    "export_presets",
+    "textures",
+    "imports",
+    "deprecated_api",
+    "parse_errors",
+    "project_settings"
+  ],
+  "config": "res://release_guard.cfg",
+  "findings": [
+    {
+      "check": "parse_errors",
+      "code": "script_parse_error",
+      "severity": "error",
+      "path": "res://scripts/loader.gd",
+      "line": 3,
+      "message": "Parse Error: Preload file \"res://art/missing_icon.png\" does not exist."
+    },
+    {
+      "check": "references",
+      "code": "missing_inherited_scene",
+      "severity": "error",
+      "path": "res://scenes/child.tscn",
+      "line": 3,
+      "message": "Inherited scene base res://scenes/gone_base.tscn does not exist. Its UID uid://bfrbase0001 is not known either."
+    },
+    {
+      "check": "references",
+      "code": "missing_reference",
+      "severity": "error",
+      "path": "res://scenes/main.tscn",
+      "line": 3,
+      "message": "Referenced file res://art/missing.png does not exist."
+    },
+    {
+      "check": "references",
+      "code": "missing_reference",
+      "severity": "error",
+      "path": "res://scenes/main.tscn",
+      "line": 4,
+      "message": "Referenced file res://art/hero.png does not exist. Its UID uid://bfrstale001 is not known either."
+    },
+    {
+      "check": "references",
+      "code": "missing_reference",
+      "severity": "error",
+      "path": "res://scenes/main.tscn",
+      "line": 5,
+      "message": "Referenced file res://art/gone.png does not exist. Its UID uid://bfrgone0001 is not known either."
+    },
+    {
+      "check": "references",
+      "code": "missing_reference",
+      "severity": "error",
+      "path": "res://scenes/main.tscn",
+      "line": 6,
+      "message": "Referenced file res://art/tree.png does not exist. Its UID uid://bfrtree0001 is not known either."
+    },
+    {
+      "check": "references",
+      "code": "missing_reference",
+      "severity": "error",
+      "path": "res://scenes/main.tscn",
+      "line": 7,
+      "message": "Referenced file res://art/hero.png does not exist. Its UID uid://bfrhero0001 is not known either."
+    },
+    {
+      "check": "references",
+      "code": "missing_reference",
+      "severity": "error",
+      "path": "res://scenes/main.tscn",
+      "line": 9,
+      "message": "Referenced file res://scenes/bin.scn does not exist."
+    },
+    {
+      "check": "references",
+      "code": "missing_reference",
+      "severity": "error",
+      "path": "res://scripts/loader.gd",
+      "line": 3,
+      "message": "Script preload res://art/missing_icon.png does not exist."
+    },
+    {
+      "check": "references",
+      "code": "missing_reference",
+      "severity": "error",
+      "path": "res://scripts/loader.gd",
+      "line": 7,
+      "message": "Script load res://levels/nope.tscn does not exist."
+    },
+    {
+      "check": "references",
+      "code": "unknown_uid",
+      "severity": "error",
+      "path": "res://scripts/loader.gd",
+      "line": 8,
+      "message": "uid://bfrunknown1 does not match any file in the project."
+    },
+    {
+      "check": "references",
+      "code": "missing_reference",
+      "severity": "error",
+      "path": "res://scripts/loader.gd",
+      "line": 11,
+      "message": "Script path res://data/missing.json does not exist."
+    },
+    {
+      "check": "imports",
+      "code": "orphan_import",
+      "severity": "warning",
+      "path": "res://art/hero.png.import",
+      "line": 0,
+      "message": "The source file res://art/hero.png no longer exists; delete this .import file."
+    },
+    {
+      "check": "imports",
+      "code": "orphan_import",
+      "severity": "warning",
+      "path": "res://art/moved/tree.png.import",
+      "line": 0,
+      "message": "The source file res://art/moved/tree.png no longer exists; delete this .import file."
+    }
+  ]
+}

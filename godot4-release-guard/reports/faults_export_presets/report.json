@@ -1,0 +1,84 @@
+{
+  "tool": "Release Guard",
+  "version": "1.0.0",
+  "godot_version": "4.3-stable (official)",
+  "project": "Faults Export Presets",
+  "generated_at": "2026-12-15T00:09:23Z",
+  "result": "fail",
+  "summary": {
+    "errors": 5,
+    "warnings": 2,
+    "infos": 0,
+    "files_scanned": 5
+  },
+  "checks": [
+    "references",
+    "unused_assets",
+    "translations",
+    "export_presets",
+    "textures",
+    "imports",
+    "deprecated_api",
+    "parse_errors",
+    "project_settings"
+  ],
+  "config": "res://release_guard.cfg",
+  "findings": [
+    {
+      "check": "export_presets",
+      "code": "export_filter_empty",
+      "severity": "error",
+      "path": "res://export_presets.cfg",
+      "line": 0,
+      "message": "Preset \"Linux selected\" exports only selected resources, but none are selected: the export would contain no game files."
+    },
+    {
+      "check": "export_presets",
+      "code": "missing_icon",
+      "severity": "error",
+      "path": "res://export_presets.cfg",
+      "line": 0,
+      "message": "Preset \"Mac\" option application/icon points to res://icons/mac_missing.png, which does not exist."
+    },
+    {
+      "check": "export_presets",
+      "code": "export_filter_empty",
+      "severity": "error",
+      "path": "res://export_presets.cfg",
+      "line": 0,
+      "message": "Preset \"Web scenes\" exports only selected scenes, but none are selected: the export would contain no game files."
+    },
+    {
+      "check": "export_presets",
+      "code": "export_listed_file_missing",
+      "severity": "error",
+      "path": "res://export_presets.cfg",
+      "line": 0,
+      "message": "Preset \"Web scenes\" lists res://scenes/gone.tscn, which does not exist."
+    },
+    {
+      "check": "export_presets",
+      "code": "missing_main_scene",
+      "severity": "error",
+      "path": "res://project.godot",
+      "line": 0,
+      "message": "application/run/main_scene is not set: an exported game has no scene to start."
+    },
+    {
+      "check": "export_presets",
+      "code": "unset_icon",
+      "severity": "warning",
+      "path": "res://export_presets.cfg",
+      "line": 0,
+      "message": "Preset \"Windows\" (Windows Desktop) has no icon set and the project icon is not set either."
+    },
+    {
+      "check": "export_presets",
+      "code": "unset_icon",
+      "severity": "warning",
+      "path": "res://project.godot",
+      "line": 0,
+      "message": "application/config/icon is not set: the game and exports use the default Godot icon."
+    }
+  ]
+}

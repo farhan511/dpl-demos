@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent-Ready Store Kit for WooCommerce: live demo of the audit, llms.txt, feeds and robots rules</title>
+<meta name="description" content="Demo of Agent-Ready Store Kit: edit a sample WooCommerce catalog and see the readiness score, llms.txt, catalog feed, product JSON-LD and AI-crawler robots.txt it generates.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/demo.css">
+</head>
+<body>
+<div class="banner" role="note">
+  <strong>Live demo: Agent-Ready Store Kit's outputs, generated in your browser from a sample store.</strong>
+  <p>The plugin runs inside WooCommerce, which cannot run on a static page. This page applies the plugin's own rules (readiness checks and weights, GTIN check digit, price and stock rules, llms.txt layout, feed fields, JSON-LD shipping and returns, the list of known AI crawlers and the robots.txt rules) to a made-up catalog. Change anything and the outputs update. The screenshots and video at the bottom are from a real WordPress and WooCommerce install. Nothing is sent anywhere.</p>
+</div>
+<main>
+  <h1>Agent-Ready Store Kit for WooCommerce</h1>
+  <p class="lead">Make a store readable by AI shopping agents: audit the product data, publish llms.txt and catalog feeds, add complete product markup, and set rules for AI crawlers.</p>
+
+  <section class="card" aria-labelledby="h-set">
+    <h2 id="h-set">1. Store settings (WooCommerce → Agent-Ready)</h2>
+    <div class="row2">
+      <div><label for="st-name">Store name</label><input id="st-name" type="text" value="Northline Goods"></div>
+      <div><label for="st-brand">Default brand</label><input id="st-brand" type="text" value="Northline"></div>
+    </div>
+    <label for="st-summary">Store summary (shown in llms.txt)</label><input id="st-summary" type="text" value="Everyday canvas, stoneware and paper goods, made in small runs.">
+    <div class="row2">
+      <div><label for="st-countries">Ships to (country codes, one per line or comma separated)</label><input id="st-countries" type="text" value="US, CA"></div>
+      <div><label for="st-rate">Standard shipping rate (USD)</label><input id="st-rate" type="text" inputmode="decimal" value="5.50"></div>
+    </div>
+    <div class="row2">
+      <div><label for="st-free">Free shipping from (USD, blank for none)</label><input id="st-free" type="text" inputmode="decimal" value="50"></div>
+      <div><label for="st-days">Handling days (min-max) and transit days (min-max)</label><input id="st-days" type="text" value="0-1, 2-5"></div>
+    </div>
+    <div class="row2">
+      <div><label><input id="st-returns" type="checkbox" checked> Returns accepted</label> <label for="st-rdays">within days</label> <input id="st-rdays" type="number" min="0" max="365" value="30" style="width:90px"></div>
+      <div><label for="st-rfees">Return fees</label><select id="st-rfees"><option value="free">Free returns</option><option value="customer_pays">Customer pays return shipping</option></select></div>
+    </div>
+    <p style="margin-top:8px"><b>Turn outputs on or off:</b>
+      <label><input type="checkbox" data-en="enable_ucp" checked> UCP-style feed</label>
+      <label><input type="checkbox" data-en="enable_acp" checked> ACP-style feed</label>
+      <label><input type="checkbox" data-en="enable_mcp" checked> MCP endpoint</label>
+      <label><input type="checkbox" data-en="enable_jsonld" checked> Product JSON-LD</label>
+      <label><input type="checkbox" data-en="enable_robots" checked> robots.txt rules</label></p>
+  </section>
+
+  <section class="card" aria-labelledby="h-aud">
+    <h2 id="h-aud">2. Readiness audit</h2>
+    <p class="note">Same eleven checks and weights as the plugin. Pick a product, change its data, and watch the score move. Hidden products are left out of the audit and every feed.</p>
+    <div class="scroll"><table aria-label="Readiness audit"><thead><tr><th>Product</th><th>Score</th><th>Grade</th><th>Issues</th></tr></thead><tbody id="aud"></tbody></table></div>
+    <h3 id="ed-title">Edit product</h3>
+    <div class="row2">
+      <div><label for="p-name">Name</label><input id="p-name" type="text"></div>
+      <div><label for="p-sku">SKU</label><input id="p-sku" type="text"></div>
+    </div>
+    <div class="row2">
+      <div><label for="p-gtin">GTIN (barcode)</label><input id="p-gtin" type="text" inputmode="numeric"></div>
+      <div><label for="p-brand">Brand (blank uses the default brand)</label><input id="p-brand" type="text"></div>
+    </div>
+    <div class="row2">
+      <div><label for="p-reg">Regular price</label><input id="p-reg" type="text" inputmode="decimal"></div>
+      <div><label for="p-sale">Sale price</label><input id="p-sale" type="text" inputmode="decimal"></div>
+    </div>
+    <div class="row2">
+      <div><label for="p-qty">Stock quantity (blank means stock is not managed)</label><input id="p-qty" type="text" inputmode="numeric"></div>
+      <div><label for="p-status">Stock status</label><select id="p-status"><option value="instock">In stock</option><option value="outofstock">Out of stock</option><option value="onbackorder">On backorder</option></select></div>
+    </div>
+    <label for="p-desc">Description</label><textarea id="p-desc" rows="2"></textarea>
+    <label for="p-short">Short description</label><input id="p-short" type="text">
+    <p><label><input id="p-img" type="checkbox"> Has a product image</label> <label><input id="p-vis" type="checkbox"> Visible to shoppers and agents</label></p>
+  </section>
+
+  <section class="card" aria-labelledby="h-out">
+    <h2 id="h-out">3. What the plugin publishes</h2>
+    <div class="tabs" role="tablist" aria-label="Output">
+      <button role="tab" aria-selected="true" data-out="llms">/llms.txt</button>
+      <button role="tab" aria-selected="false" data-out="feed">Catalog feed item</button>
+      <button role="tab" aria-selected="false" data-out="ld">Product JSON-LD</button>
+      <button role="tab" aria-selected="false" data-out="robots">robots.txt rules</button>
+    </div>
+    <p class="note" id="out-note"></p>
+    <pre class="out" id="out" tabindex="0"></pre>
+  </section>
+
+  <section class="card" aria-labelledby="h-bot">
+    <h2 id="h-bot">4. AI crawler rules and agent identification</h2>
+    <p class="note">Choose what each known AI crawler may do. The robots.txt tab above updates. The plugin never blocks Google or Bing; it adds rules for these AI agents only.</p>
+    <label for="rb-default">Default for crawlers without their own rule</label><select id="rb-default"><option value="allow">Allow</option><option value="disallow">Disallow</option></select>
+    <div class="scroll"><table aria-label="Known AI crawlers"><thead><tr><th>Crawler</th><th>Operator</th><th>Purpose</th><th>Rule</th></tr></thead><tbody id="bots"></tbody></table></div>
+    <h3>Which agent is this?</h3>
+    <label for="ua">User agent string</label><input id="ua" type="text" value="Mozilla/5.0 (compatible; Perplexity-User/1.0)">
+    <p id="ua-out" role="status"></p>
+  </section>
+
+  <section class="card" aria-labelledby="h-media">
+    <h2 id="h-media">Real captures from WordPress and WooCommerce</h2>
+    <div class="gallery" id="gallery"></div>
+    <h3>Product video</h3>
+    <video controls preload="none" aria-label="Agent-Ready Store Kit product video"><source src="media/main-flow.mp4" type="video/mp4"></video>
+  </section>
+</main>
+<footer>Demo by Dot Tech Solution</footer>
+<script src="app.js"></script>
+</body>
+</html>

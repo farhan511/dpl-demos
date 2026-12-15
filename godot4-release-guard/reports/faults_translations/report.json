@@ -1,0 +1,92 @@
+{
+  "tool": "Release Guard",
+  "version": "1.0.0",
+  "godot_version": "4.3-stable (official)",
+  "project": "Faults Translations",
+  "generated_at": "2026-12-15T00:09:23Z",
+  "result": "fail",
+  "summary": {
+    "errors": 7,
+    "warnings": 1,
+    "infos": 0,
+    "files_scanned": 14
+  },
+  "checks": [
+    "references",
+    "unused_assets",
+    "translations",
+    "export_presets",
+    "textures",
+    "imports",
+    "deprecated_api",
+    "parse_errors",
+    "project_settings"
+  ],
+  "config": "res://release_guard.cfg",
+  "findings": [
+    {
+      "check": "translations",
+      "code": "missing_translation",
+      "severity": "error",
+      "path": "res://locale/po/de.po",
+      "line": 0,
+      "message": "Key \"OPTIONS\" is missing for locale \"de\"."
+    },
+    {
+      "check": "translations",
+      "code": "missing_translation",
+      "severity": "error",
+      "path": "res://locale/po/de.po",
+      "line": 0,
+      "message": "Key \"QUIT\" is missing for locale \"de\"."
+    },
+    {
+      "check": "translations",
+      "code": "missing_translation",
+      "severity": "error",
+      "path": "res://locale/po/fr.po",
+      "line": 8,
+      "message": "Key \"QUIT\" has no text for locale \"fr\"."
+    },
+    {
+      "check": "translations",
+      "code": "missing_translation",
+      "severity": "error",
+      "path": "res://locale/po/fr.po",
+      "line": 12,
+      "message": "Key \"OPTIONS\" has no text for locale \"fr\"."
+    },
+    {
+      "check": "translations",
+      "code": "missing_translation",
+      "severity": "error",
+      "path": "res://locale/semi.csv",
+      "line": 2,
+      "message": "Key \"OK\" has no text for locale \"de\"."
+    },
+    {
+      "check": "translations",
+      "code": "missing_translation",
+      "severity": "error",
+      "path": "res://locale/ui.csv",
+      "line": 3,
+      "message": "Key \"BYE\" has no text for locale \"fr\"."
+    },
+    {
+      "check": "translations",
+      "code": "missing_translation",
+      "severity": "error",
+      "path": "res://locale/ui.csv",
+      "line": 7,
+      "message": "Key \"EMPTY_EN\" has no text for locale \"en\"."
+    },
+    {
+      "check": "translations",
+      "code": "unknown_translation_key",
+      "severity": "warning",
+      "path": "res://scripts/ui.gd",
+      "line": 6,
+      "message": "tr(\"NOT_A_KEY\") uses a key that is in no translation table, so every locale shows the raw key."
+    }
+  ]
+}

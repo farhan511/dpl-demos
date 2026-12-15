@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Release Guard for Godot 4: live demo with real reports</title>
+<meta name="description" content="Demo of Release Guard for Godot 4: read real pre-release check reports produced by the tool on a sample project, filter findings and see the flagged source lines.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/demo.css">
+<style>
+  .hl{background:#fff1b8;display:block}
+  pre.src{background:#0f1722;color:#d9e2f0;border-radius:8px;padding:10px 0;font:12.5px/1.55 ui-monospace,Menlo,Consolas,monospace;overflow:auto;margin:0;max-height:300px}
+  pre.src span{display:block;padding:0 12px;white-space:pre}
+  pre.src span.hl{background:#5b4b00;color:#fff}
+  tr.sel td{background:#fff6d6}
+  tbody tr.f{cursor:pointer}
+  .badge{display:inline-block;padding:2px 12px;border-radius:5px;color:#fff;font-weight:700}
+  .badge.fail{background:#b3261e}.badge.pass{background:#23784a}
+  .stats span{margin-right:14px;font-size:14.5px}
+  iframe.rep{width:100%;height:420px;border:1px solid var(--line);border-radius:6px;background:#fff}
+</style>
+</head>
+<body>
+<div class="banner" role="note">
+  <strong>Live demo with real reports.</strong>
+  <p>These are reports written by the actual Release Guard command-line tool, run headless in Godot 4.3 on the sample project that ships with it (and on a few small test projects). This page lets you filter and read them and shows the flagged source lines. Scanning your own project needs Godot, and the editor dock is shown as screenshots and video: neither runs in the browser.</p>
+</div>
+<main>
+  <h1>Release Guard for Godot 4</h1>
+  <p class="lead">Catch broken references, missing imports, removed APIs, empty export filters, missing translations and unused assets before you ship. Pick a project to see what the tool reports.</p>
+
+  <section class="card" aria-labelledby="h-proj">
+    <h2 id="h-proj">1. Project report</h2>
+    <label for="proj">Project</label>
+    <select id="proj"></select>
+    <p class="note" id="proj-note"></p>
+    <div id="head"></div>
+    <div class="row2" style="margin-top:6px">
+      <div><label for="f-check">Check</label><select id="f-check"><option value="">All checks</option></select></div>
+      <div><label for="f-search">Search</label><input id="f-search" type="text" placeholder="file, code or message"></div>
+    </div>
+    <div>
+      <label class="chk"><input type="checkbox" id="s-error" checked> Errors</label>
+      <label class="chk"><input type="checkbox" id="s-warning" checked> Warnings</label>
+      <label class="chk"><input type="checkbox" id="s-info" checked> Info</label>
+    </div>
+    <div class="scroll" style="margin-top:8px"><table aria-label="Findings"><thead><tr><th>Severity</th><th>Code</th><th>Location</th><th>Message</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <div id="src-box" hidden>
+      <h3 id="src-title"></h3>
+      <pre class="src" id="src" tabindex="0"></pre>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="h-fmt">
+    <h2 id="h-fmt">2. The same report in the tool's output formats</h2>
+    <div class="tabs" role="tablist" aria-label="Report format">
+      <button role="tab" aria-selected="true" data-fmt="json">JSON</button>
+      <button role="tab" aria-selected="false" data-fmt="md">Markdown</button>
+      <button role="tab" aria-selected="false" data-fmt="html">HTML</button>
+    </div>
+    <div id="fmt-panel"></div>
+    <p class="note">For CI the command exits 0 on pass, 1 when there is an error and 2 on a usage problem: <span class="mono">godot --headless --script addons/release_guard/cli.gd -- --report out.json</span></p>
+  </section>
+
+  <section class="card" aria-labelledby="h-media">
+    <h2 id="h-media">The editor dock and command line, captured from real runs</h2>
+    <div class="gallery" id="gallery"></div>
+    <h3>Product video</h3>
+    <video controls preload="none" aria-label="Release Guard product video"><source src="media/godot-flow.mp4" type="video/mp4"></video>
+  </section>
+</main>
+<footer>Demo by Dot Tech Solution</footer>
+<script src="app.js"></script>
+</body>
+</html>

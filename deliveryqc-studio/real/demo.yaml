@@ -1,0 +1,18 @@
+container: mp4
+video_codec: h264
+profile: High
+resolution: [1280, 720]
+aspect: "16:9"
+frame_rate: 24
+variable_rate: false
+scan: progressive
+duration: 8
+duration_tolerance: 0.05
+audio_tracks: 1
+audio_codec: aac
+channels: 2
+sample_rate: 48000
+lufs: -23
+lufs_tolerance: 1
+true_peak: -1
+filename: '[A-Za-z0-9_-]+\.mp4'

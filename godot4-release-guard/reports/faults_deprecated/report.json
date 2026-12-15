@@ -1,0 +1,164 @@
+{
+  "tool": "Release Guard",
+  "version": "1.0.0",
+  "godot_version": "4.3-stable (official)",
+  "project": "Faults Deprecated",
+  "generated_at": "2026-12-15T00:09:22Z",
+  "result": "fail",
+  "summary": {
+    "errors": 15,
+    "warnings": 2,
+    "infos": 0,
+    "files_scanned": 7
+  },
+  "checks": [
+    "references",
+    "unused_assets",
+    "translations",
+    "export_presets",
+    "textures",
+    "imports",
+    "deprecated_api",
+    "parse_errors",
+    "project_settings"
+  ],
+  "config": "res://release_guard.cfg",
+  "findings": [
+    {
+      "check": "deprecated_api",
+      "code": "removed_api",
+      "severity": "error",
+      "path": "res://scripts/legacy.gd",
+      "line": 1,
+      "message": "[tool_keyword] `tool` keyword was removed: use @tool."
+    },
+    {
+      "check": "deprecated_api",
+      "code": "removed_api",
+      "severity": "error",
+      "path": "res://scripts/legacy.gd",
+      "line": 2,
+      "message": "[kinematic_body_2d] KinematicBody2D was renamed CharacterBody2D."
+    },
+    {
+      "check": "deprecated_api",
+      "code": "removed_api",
+      "severity": "error",
+      "path": "res://scripts/legacy.gd",
+      "line": 4,
+      "message": "[export_keyword] `export` keyword was removed: use the @export annotation."
+    },
+    {
+      "check": "deprecated_api",
+      "code": "removed_api",
+      "severity": "error",
+      "path": "res://scripts/legacy.gd",
+      "line": 5,
+      "message": "[onready_keyword] `onready` keyword was removed: use @onready."
+    },
+    {
+      "check": "deprecated_api",
+      "code": "removed_api",
+      "severity": "error",
+      "path": "res://scripts/legacy.gd",
+      "line": 6,
+      "message": "[setget] `setget` was removed: use property set/get blocks."
+    },
+    {
+      "check": "deprecated_api",
+      "code": "removed_api",
+      "severity": "error",
+      "path": "res://scripts/legacy.gd",
+      "line": 7,
+      "message": "[pool_arrays] Pool*Array types were renamed Packed*Array."
+    },
+    {
+      "check": "deprecated_api",
+      "code": "removed_api",
+      "severity": "error",
+      "path": "res://scripts/legacy.gd",
+      "line": 11,
+      "message": "[yield] `yield()` was removed: use await."
+    },
+    {
+      "check": "deprecated_api",
+      "code": "removed_api",
+      "severity": "error",
+      "path": "res://scripts/legacy.gd",
+      "line": 12,
+      "message": "[file_class] File was replaced by FileAccess.open()."
+    },
+    {
+      "check": "deprecated_api",
+      "code": "removed_api",
+      "severity": "error",
+      "path": "res://scripts/legacy.gd",
+      "line": 13,
+      "message": "[instance_method] PackedScene.instance() was renamed instantiate()."
+    },
+    {
+      "check": "deprecated_api",
+      "code": "removed_api",
+      "severity": "error",
+      "path": "res://scripts/legacy.gd",
+      "line": 14,
+      "message": "[connect_string_method] connect(signal, target, \"method\") was replaced by signal.connect(callable)."
+    },
+    {
+      "check": "deprecated_api",
+      "code": "removed_api",
+      "severity": "error",
+      "path": "res://scripts/legacy.gd",
+      "line": 15,
+      "message": "[editor_hint] Engine.editor_hint was replaced by Engine.is_editor_hint()."
+    },
+    {
+      "check": "deprecated_api",
+      "code": "removed_api",
+      "severity": "error",
+      "path": "res://scripts/legacy.gd",
+      "line": 17,
+      "message": "[math_renames] Renamed in Godot 4: snapped(), deg_to_rad(), rad_to_deg(), linear_to_db(), db_to_linear()."
+    },
+    {
+      "check": "deprecated_api",
+      "code": "removed_api",
+      "severity": "error",
+      "path": "res://scripts/legacy.gd",
+      "line": 17,
+      "message": "[rand_range] rand_range() was replaced by randf_range() / randi_range()."
+    },
+    {
+      "check": "deprecated_api",
+      "code": "removed_api",
+      "severity": "error",
+      "path": "res://scripts/legacy.gd",
+      "line": 18,
+      "message": "[os_window] OS window functions moved to DisplayServer / Window."
+    },
+    {
+      "check": "parse_errors",
+      "code": "script_parse_error",
+      "severity": "error",
+      "path": "res://scripts/legacy.gd",
+      "line": 0,
+      "message": "Parse Error: Unexpected \"Identifier\" in class body."
+    },
+    {
+      "check": "deprecated_api",
+      "code": "deprecated_api",
+      "severity": "warning",
+      "path": "res://scripts/editor_tool.gd",
+      "line": 6,
+      "message": "[get_editor_interface] EditorPlugin.get_editor_interface() is deprecated since Godot 4.2: use the EditorInterface singleton."
+    },
+    {
+      "check": "deprecated_api",
+      "code": "deprecated_api",
+      "severity": "warning",
+      "path": "res://scripts/tiles.gd",
+      "line": 4,
+      "message": "[tilemap] TileMap is deprecated since Godot 4.3: use one TileMapLayer node per layer."
+    }
+  ]
+}

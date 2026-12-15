@@ -1,0 +1,52 @@
+{
+  "tool": "Release Guard",
+  "version": "1.0.0",
+  "godot_version": "4.3-stable (official)",
+  "project": "Faults Imports",
+  "generated_at": "2026-12-15T00:09:24Z",
+  "result": "fail",
+  "summary": {
+    "errors": 1,
+    "warnings": 2,
+    "infos": 0,
+    "files_scanned": 9
+  },
+  "checks": [
+    "references",
+    "unused_assets",
+    "translations",
+    "export_presets",
+    "textures",
+    "imports",
+    "deprecated_api",
+    "parse_errors",
+    "project_settings"
+  ],
+  "config": "res://release_guard.cfg",
+  "findings": [
+    {
+      "check": "imports",
+      "code": "missing_import",
+      "severity": "error",
+      "path": "res://sfx/hit.wav",
+      "line": 0,
+      "message": "No hit.wav.import file: open the project in the editor so it is imported, and commit the .import file."
+    },
+    {
+      "check": "imports",
+      "code": "orphan_import",
+      "severity": "warning",
+      "path": "res://art/b.png.import",
+      "line": 0,
+      "message": "The source file res://art/b.png no longer exists; delete this .import file."
+    },
+    {
+      "check": "imports",
+      "code": "orphan_import",
+      "severity": "warning",
+      "path": "res://old/gone.png.import",
+      "line": 0,
+      "message": "The source file res://old/gone.png no longer exists; delete this .import file."
+    }
+  ]
+}

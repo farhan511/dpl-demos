@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PasskeyOps for WordPress Multisite: live demo of settings and sign-in rules</title>
+<meta name="description" content="Demo of PasskeyOps: network settings, per-site passkey control, relying party IDs, role enforcement, grace logins, recovery codes and the audit log, simulated in your browser.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/demo.css">
+<style>
+  .wp{border:1px solid #c3c4c7;border-radius:6px;overflow:hidden;background:#f0f0f1;color:#1d2327;font:13px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+  .wp-top{background:#1d2327;color:#f0f0f1;padding:7px 12px;font-size:13px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .wp-body{padding:14px 18px 18px}
+  .wp h1{font-size:23px;font-weight:400;margin:0 0 12px;color:#1d2327}
+  .wp h2{font-size:1.3em;margin:18px 0 8px}
+  .nav-tab-wrapper{border-bottom:1px solid #c3c4c7;margin:0 0 12px;display:flex;flex-wrap:wrap}
+  .nav-tab{background:#dcdcde;border:1px solid #c3c4c7;border-bottom:0;margin:0 4px -1px 0;padding:6px 12px;font-size:14px;font-weight:600;cursor:pointer;color:#50575e;border-radius:0}
+  .nav-tab[aria-selected=true]{background:#f0f0f1;color:#000;border-bottom:1px solid #f0f0f1}
+  table.form-table{width:100%;border-collapse:collapse}
+  .form-table th{width:260px;padding:14px 10px 14px 0;font-weight:600;background:none;font-size:14px;vertical-align:top;border:0}
+  .form-table td{padding:12px 10px;border:0;font-size:14px}
+  .wp label{display:inline;font-size:14px;color:#1d2327;margin:0}
+  .wp input[type=number],.wp select{font-size:14px;padding:0 8px;min-height:30px;border:1px solid #8c8f94;border-radius:4px;width:auto;max-width:100%}
+  .wp input.small-text{width:70px}
+  .widefat{border:1px solid #c3c4c7;background:#fff;width:100%;border-spacing:0}
+  .widefat th,.widefat td{padding:8px 10px;font-size:13px;border-bottom:1px solid #f0f0f1;background:none}
+  .widefat thead th{border-bottom:1px solid #c3c4c7;background:#fff}
+  .widefat.striped tbody tr:nth-child(odd){background:#f6f7f7}
+  .wp code{background:#f0f0f1;padding:1px 5px;font-size:12.5px}
+  .button{display:inline-block;font:13px/2.15 inherit;min-height:30px;padding:0 10px;border:1px solid #2271b1;border-radius:3px;color:#2271b1;background:#f6f7f7;cursor:pointer;margin:0 6px 4px 0}
+  .button-primary{background:#2271b1;color:#fff;border-color:#2271b1}
+  .notice{background:#fff;border:1px solid #c3c4c7;border-left:4px solid #72aee6;padding:8px 12px;margin:8px 0;font-size:13.5px}
+  .notice-warning{border-left-color:#dba617}.notice-error{border-left-color:#d63638}.notice-success{border-left-color:#00a32a}
+  .login{background:#fff;border:1px solid #c3c4c7;padding:16px;max-width:420px}
+  .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+  ol.codes{columns:2;font:13px ui-monospace,Menlo,monospace;padding-left:22px;margin:6px 0}
+  @media (max-width:860px){.form-table th{display:block;width:auto;padding-bottom:0}.form-table td{display:block;padding-left:0}.grid3{grid-template-columns:1fr}.wp-body{padding:10px}ol.codes{columns:1}}
+</style>
+</head>
+<body>
+<div class="banner" role="note">
+  <strong>Live demo: PasskeyOps' settings and sign-in rules, simulated in your browser.</strong>
+  <p>PasskeyOps is a WordPress plugin, and a real passkey needs a WordPress site and an authenticator, so the browser pieces are not run here. This page is styled like the WordPress admin screens and uses the plugin's real setting names, defaults, limits, relying-party-ID rules, enforcement and grace-login rules and recovery-code format. The screenshots and video at the bottom are from a real WordPress 6.9 Multisite install. Nothing is sent anywhere.</p>
+</div>
+<main>
+  <h1>PasskeyOps: passkey login and lifecycle manager for Multisite networks</h1>
+  <p class="lead">Set the network rules, then try signing in as different users on different sites and watch what the plugin allows, blocks and logs.</p>
+
+  <section class="card" aria-labelledby="h-net">
+    <h2 id="h-net">1. Network Admin: Settings, PasskeyOps</h2>
+    <div class="wp">
+      <div class="wp-top"><span><b>Network Admin</b> · Harbor Campus</span><span>Howdy, jordan</span></div>
+      <div class="wp-body">
+        <h1>PasskeyOps</h1>
+        <div class="nav-tab-wrapper" role="tablist"><button type="button" class="nav-tab" role="tab" aria-selected="true" data-wtab="settings">Settings</button><button type="button" class="nav-tab" role="tab" aria-selected="false" data-wtab="audit">Audit log</button></div>
+        <div id="w-settings">
+          <table class="form-table" role="presentation"><tbody id="settings"></tbody></table>
+          <p id="sanitized" class="note"></p>
+          <h2>Sites</h2>
+          <div class="scroll"><table class="widefat striped"><thead><tr><th>Site</th><th>Relying party ID</th><th>Passkeys</th></tr></thead><tbody id="sites"></tbody></table></div>
+        </div>
+        <div id="w-audit" hidden>
+          <label for="ev">Event </label><select id="ev"><option value="">All</option></select>
+          <div class="scroll" style="margin-top:8px"><table class="widefat striped"><thead><tr><th>Time (UTC)</th><th>Event</th><th>User</th><th>By</th><th>Site</th><th>IP</th><th>Details</th></tr></thead><tbody id="audit"></tbody></table></div>
+        </div>
+      </div>
+    </div>
+    <p class="note">Network type and domain are fixed by your WordPress install; here you can switch them to see the relying party ID rules.</p>
+    <div class="row2"><div><label for="nettype">Network type</label><select id="nettype"><option value="subdirectory">Subdirectory (campus.example/library/)</option><option value="subdomain">Subdomain (library.campus.example)</option></select></div></div>
+  </section>
+
+  <section class="card" aria-labelledby="h-sim">
+    <h2 id="h-sim">2. Sign-in simulator</h2>
+    <div class="grid3">
+      <div><label for="u-user">User</label><select id="u-user"></select></div>
+      <div><label for="u-site">Site</label><select id="u-site"></select></div>
+      <div><label for="u-action">Action</label><select id="u-action">
+        <option value="password">Sign in with a password</option><option value="passkey">Sign in with a passkey</option><option value="recovery">Sign in with a recovery code</option>
+        <option value="admin">Open wp-admin (Dashboard)</option><option value="profile">Open wp-admin (Profile)</option></select></div>
+    </div>
+    <div class="grid3">
+      <div><label for="u-pk">Passkeys this user has</label><input id="u-pk" type="number" min="0" max="9" value="0"></div>
+      <div><label for="u-pksite">Passkey was created on site</label><select id="u-pksite"></select></div>
+      <div><label for="u-grace">Password sign-ins used</label><input id="u-grace" type="number" min="0" max="60" value="0"></div>
+    </div>
+    <div style="margin-top:8px"><button class="primary" id="run" type="button">Run</button> <button id="addpk" type="button">Add a passkey on this site</button> <button id="gen" type="button">Create recovery codes</button> <span class="note" id="state"></span></div>
+    <div id="outcome" role="status" aria-live="polite" style="margin-top:10px"></div>
+    <div id="codes-wrap" hidden><h3>Recovery codes (shown once)</h3><ol class="codes" id="codes"></ol><label class="note" for="code-in">Try a code (any code, to see a wrong one fail)</label><input id="code-in" type="text" placeholder="XXXX-XXXX-XXXX-XXXX" style="max-width:300px"></div>
+  </section>
+
+  <section class="card" aria-labelledby="h-media">
+    <h2 id="h-media">Real captures from a WordPress 6.9 Multisite install</h2>
+    <div class="gallery" id="gallery"></div>
+    <h3>Product video</h3>
+    <video controls preload="none" aria-label="PasskeyOps product video"><source src="media/passkey-sign-in.mp4" type="video/mp4"></video>
+  </section>
+</main>
+<footer>Demo by Dot Tech Solution</footer>
+<script src="app.js"></script>
+</body>
+</html>

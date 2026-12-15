@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Release Guard report: Faults Export Presets</title>
+<style>
+body { font-family: system-ui, sans-serif; margin: 2rem; color: #1d1f24; }
+h1 span { padding: 0.1em 0.5em; border-radius: 4px; color: #fff; }
+.pass { background: #23784a; } .fail { background: #b3261e; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+th, td { border: 1px solid #d0d4dc; padding: 0.35rem 0.5rem; text-align: left; vertical-align: top; }
+th { background: #f1f3f6; }
+tr.error td:first-child { color: #b3261e; font-weight: 600; }
+tr.warning td:first-child { color: #8a5a00; font-weight: 600; }
+tr.info td:first-child { color: #2b5797; }
+code { font-size: 0.85rem; word-break: break-all; }
+</style>
+</head>
+<body>
+<h1>Release Guard report <span class="fail">FAIL</span></h1>
+<ul>
+<li>Project: Faults Export Presets</li>
+<li>Godot: 4.3-stable (official)</li>
+<li>Generated: 2026-12-15T00:09:23Z</li>
+<li>Files scanned: 5</li>
+<li>Errors: 5, warnings: 2, info: 0</li>
+</ul>
+<table><thead><tr><th>Severity</th><th>Check</th><th>Code</th><th>Location</th><th>Message</th></tr></thead><tbody>
+<tr class="error"><td>error</td><td>export_presets</td><td>export_filter_empty</td><td><code>res://export_presets.cfg</code></td><td>Preset &quot;Linux selected&quot; exports only selected resources, but none are selected: the export would contain no game files.</td></tr>
+<tr class="error"><td>error</td><td>export_presets</td><td>missing_icon</td><td><code>res://export_presets.cfg</code></td><td>Preset &quot;Mac&quot; option application/icon points to res://icons/mac_missing.png, which does not exist.</td></tr>
+<tr class="error"><td>error</td><td>export_presets</td><td>export_filter_empty</td><td><code>res://export_presets.cfg</code></td><td>Preset &quot;Web scenes&quot; exports only selected scenes, but none are selected: the export would contain no game files.</td></tr>
+<tr class="error"><td>error</td><td>export_presets</td><td>export_listed_file_missing</td><td><code>res://export_presets.cfg</code></td><td>Preset &quot;Web scenes&quot; lists res://scenes/gone.tscn, which does not exist.</td></tr>
+<tr class="error"><td>error</td><td>export_presets</td><td>missing_main_scene</td><td><code>res://project.godot</code></td><td>application/run/main_scene is not set: an exported game has no scene to start.</td></tr>
+<tr class="warning"><td>warning</td><td>export_presets</td><td>unset_icon</td><td><code>res://export_presets.cfg</code></td><td>Preset &quot;Windows&quot; (Windows Desktop) has no icon set and the project icon is not set either.</td></tr>
+<tr class="warning"><td>warning</td><td>export_presets</td><td>unset_icon</td><td><code>res://project.godot</code></td><td>application/config/icon is not set: the game and exports use the default Godot icon.</td></tr>
+</tbody></table>
+</body>
+</html>

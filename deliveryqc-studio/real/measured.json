@@ -1,0 +1,500 @@
+{
+ "Clip_Tone.mov": [
+  [
+   "filename",
+   "Clip_Tone.mov"
+  ],
+  [
+   "container",
+   "mov"
+  ],
+  [
+   "video_codec",
+   "h264"
+  ],
+  [
+   "profile",
+   "High"
+  ],
+  [
+   "resolution",
+   "[1280, 720]"
+  ],
+  [
+   "aspect",
+   "16:9"
+  ],
+  [
+   "timecode",
+   "unknown"
+  ],
+  [
+   "drop_frame",
+   "None"
+  ],
+  [
+   "duration (s)",
+   "8.0"
+  ],
+  [
+   "frame_rate",
+   "24/1"
+  ],
+  [
+   "scan",
+   "progressive"
+  ],
+  [
+   "variable_rate",
+   "False"
+  ],
+  [
+   "black",
+   "none"
+  ],
+  [
+   "freeze",
+   "none"
+  ],
+  [
+   "audio_tracks",
+   "1"
+  ],
+  [
+   "A1 audio_codec",
+   "aac"
+  ],
+  [
+   "A1 channels",
+   "2"
+  ],
+  [
+   "A1 layout",
+   "stereo"
+  ],
+  [
+   "A1 sample_rate",
+   "48000"
+  ],
+  [
+   "A1 sample peak (dBFS)",
+   "0.947191"
+  ],
+  [
+   "A1 LUFS",
+   "-1.33"
+  ],
+  [
+   "A1 LRA (LU)",
+   "0.1"
+  ],
+  [
+   "A1 true peak (dBTP)",
+   "0.95"
+  ],
+  [
+   "subtitles",
+   "False"
+  ]
+ ],
+ "Harbor_Master.mp4": [
+  [
+   "filename",
+   "Harbor_Master.mp4"
+  ],
+  [
+   "container",
+   "mp4"
+  ],
+  [
+   "video_codec",
+   "h264"
+  ],
+  [
+   "profile",
+   "High"
+  ],
+  [
+   "resolution",
+   "[1280, 720]"
+  ],
+  [
+   "aspect",
+   "16:9"
+  ],
+  [
+   "timecode",
+   "unknown"
+  ],
+  [
+   "drop_frame",
+   "None"
+  ],
+  [
+   "duration (s)",
+   "8.0"
+  ],
+  [
+   "frame_rate",
+   "24/1"
+  ],
+  [
+   "scan",
+   "progressive"
+  ],
+  [
+   "variable_rate",
+   "False"
+  ],
+  [
+   "black",
+   "none"
+  ],
+  [
+   "freeze",
+   "none"
+  ],
+  [
+   "audio_tracks",
+   "1"
+  ],
+  [
+   "A1 audio_codec",
+   "aac"
+  ],
+  [
+   "A1 channels",
+   "2"
+  ],
+  [
+   "A1 layout",
+   "stereo"
+  ],
+  [
+   "A1 sample_rate",
+   "48000"
+  ],
+  [
+   "A1 sample peak (dBFS)",
+   "-21.993128"
+  ],
+  [
+   "A1 LUFS",
+   "-22.99"
+  ],
+  [
+   "A1 LRA (LU)",
+   "0.1"
+  ],
+  [
+   "A1 true peak (dBTP)",
+   "-21.99"
+  ],
+  [
+   "subtitles",
+   "False"
+  ]
+ ],
+ "Harbor_Titles.mp4": [
+  [
+   "filename",
+   "Harbor_Titles.mp4"
+  ],
+  [
+   "container",
+   "mp4"
+  ],
+  [
+   "video_codec",
+   "h264"
+  ],
+  [
+   "profile",
+   "High"
+  ],
+  [
+   "resolution",
+   "[1280, 720]"
+  ],
+  [
+   "aspect",
+   "16:9"
+  ],
+  [
+   "timecode",
+   "unknown"
+  ],
+  [
+   "drop_frame",
+   "None"
+  ],
+  [
+   "duration (s)",
+   "8.0"
+  ],
+  [
+   "frame_rate",
+   "24/1"
+  ],
+  [
+   "scan",
+   "progressive"
+  ],
+  [
+   "variable_rate",
+   "False"
+  ],
+  [
+   "black",
+   "none"
+  ],
+  [
+   "freeze",
+   "none"
+  ],
+  [
+   "audio_tracks",
+   "1"
+  ],
+  [
+   "A1 audio_codec",
+   "aac"
+  ],
+  [
+   "A1 channels",
+   "2"
+  ],
+  [
+   "A1 layout",
+   "stereo"
+  ],
+  [
+   "A1 sample_rate",
+   "48000"
+  ],
+  [
+   "A1 sample peak (dBFS)",
+   "-21.993128"
+  ],
+  [
+   "A1 LUFS",
+   "-22.99"
+  ],
+  [
+   "A1 LRA (LU)",
+   "0.1"
+  ],
+  [
+   "A1 true peak (dBTP)",
+   "-21.99"
+  ],
+  [
+   "subtitles",
+   "True"
+  ],
+  [
+   "S1 subtitle_format",
+   "mov_text"
+  ],
+  [
+   "S1 overlaps",
+   "0"
+  ]
+ ],
+ "Slate_Hold.mp4": [
+  [
+   "filename",
+   "Slate_Hold.mp4"
+  ],
+  [
+   "container",
+   "mp4"
+  ],
+  [
+   "video_codec",
+   "h264"
+  ],
+  [
+   "profile",
+   "High"
+  ],
+  [
+   "resolution",
+   "[1280, 720]"
+  ],
+  [
+   "aspect",
+   "16:9"
+  ],
+  [
+   "timecode",
+   "unknown"
+  ],
+  [
+   "drop_frame",
+   "None"
+  ],
+  [
+   "duration (s)",
+   "8.0"
+  ],
+  [
+   "frame_rate",
+   "24/1"
+  ],
+  [
+   "scan",
+   "progressive"
+  ],
+  [
+   "variable_rate",
+   "False"
+  ],
+  [
+   "black",
+   "0"
+  ],
+  [
+   "freeze",
+   "1"
+  ],
+  [
+   "audio_tracks",
+   "1"
+  ],
+  [
+   "A1 audio_codec",
+   "aac"
+  ],
+  [
+   "A1 channels",
+   "2"
+  ],
+  [
+   "A1 layout",
+   "stereo"
+  ],
+  [
+   "A1 sample_rate",
+   "48000"
+  ],
+  [
+   "A1 sample peak (dBFS)",
+   "-21.993128"
+  ],
+  [
+   "A1 LUFS",
+   "-22.99"
+  ],
+  [
+   "A1 LRA (LU)",
+   "0.1"
+  ],
+  [
+   "A1 true peak (dBTP)",
+   "-21.99"
+  ],
+  [
+   "subtitles",
+   "False"
+  ]
+ ],
+ "Trailer_23976.mp4": [
+  [
+   "filename",
+   "Trailer_23976.mp4"
+  ],
+  [
+   "container",
+   "mp4"
+  ],
+  [
+   "video_codec",
+   "h264"
+  ],
+  [
+   "profile",
+   "High"
+  ],
+  [
+   "resolution",
+   "[1280, 720]"
+  ],
+  [
+   "aspect",
+   "16:9"
+  ],
+  [
+   "timecode",
+   "unknown"
+  ],
+  [
+   "drop_frame",
+   "None"
+  ],
+  [
+   "duration (s)",
+   "8.008"
+  ],
+  [
+   "frame_rate",
+   "24000/1001"
+  ],
+  [
+   "scan",
+   "progressive"
+  ],
+  [
+   "variable_rate",
+   "False"
+  ],
+  [
+   "black",
+   "none"
+  ],
+  [
+   "freeze",
+   "none"
+  ],
+  [
+   "audio_tracks",
+   "1"
+  ],
+  [
+   "A1 audio_codec",
+   "aac"
+  ],
+  [
+   "A1 channels",
+   "2"
+  ],
+  [
+   "A1 layout",
+   "stereo"
+  ],
+  [
+   "A1 sample_rate",
+   "48000"
+  ],
+  [
+   "A1 sample peak (dBFS)",
+   "-21.993128"
+  ],
+  [
+   "A1 LUFS",
+   "-22.99"
+  ],
+  [
+   "A1 LRA (LU)",
+   "0.1"
+  ],
+  [
+   "A1 true peak (dBTP)",
+   "-21.99"
+  ],
+  [
+   "subtitles",
+   "False"
+  ]
+ ]
+}

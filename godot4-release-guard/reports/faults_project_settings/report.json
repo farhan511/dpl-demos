@@ -1,0 +1,76 @@
+{
+  "tool": "Release Guard",
+  "version": "1.0.0",
+  "godot_version": "4.3-stable (official)",
+  "project": "Faults Project Settings",
+  "generated_at": "2026-12-15T00:09:23Z",
+  "result": "fail",
+  "summary": {
+    "errors": 5,
+    "warnings": 1,
+    "infos": 0,
+    "files_scanned": 4
+  },
+  "checks": [
+    "references",
+    "unused_assets",
+    "translations",
+    "export_presets",
+    "textures",
+    "imports",
+    "deprecated_api",
+    "parse_errors",
+    "project_settings"
+  ],
+  "config": "res://release_guard.cfg",
+  "findings": [
+    {
+      "check": "export_presets",
+      "code": "missing_main_scene",
+      "severity": "error",
+      "path": "res://project.godot",
+      "line": 0,
+      "message": "The main scene res://main_missing.tscn does not exist."
+    },
+    {
+      "check": "project_settings",
+      "code": "missing_autoload",
+      "severity": "error",
+      "path": "res://project.godot",
+      "line": 0,
+      "message": "Autoload \"Missing\" points to res://autoload/missing.gd, which does not exist."
+    },
+    {
+      "check": "project_settings",
+      "code": "missing_project_resource",
+      "severity": "error",
+      "path": "res://project.godot",
+      "line": 0,
+      "message": "Setting application/boot_splash/image points to res://splash_missing.png, which does not exist."
+    },
+    {
+      "check": "project_settings",
+      "code": "missing_project_resource",
+      "severity": "error",
+      "path": "res://project.godot",
+      "line": 0,
+      "message": "Setting gui/theme/custom points to uid://bfpunknown1, which does not exist."
+    },
+    {
+      "check": "project_settings",
+      "code": "missing_project_resource",
+      "severity": "error",
+      "path": "res://project.godot",
+      "line": 0,
+      "message": "Setting internationalization/locale/translations points to res://locale/gone.po, which does not exist."
+    },
+    {
+      "check": "export_presets",
+      "code": "no_export_presets",
+      "severity": "warning",
+      "path": "res://export_presets.cfg",
+      "line": 0,
+      "message": "No export_presets.cfg: no export preset is defined, so the export settings cannot be checked."
+    }
+  ]
+}

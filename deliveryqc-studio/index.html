@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeliveryQC Studio: live demo (video delivery QC for trailers and cutscenes)</title>
+<meta name="description" content="Demo of DeliveryQC Studio: real QC measurements from the tool on sample clips, re-checked live against a delivery profile you edit.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/demo.css">
+<style>
+  .fields{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px}
+  .field{display:grid;grid-template-columns:24px 130px 1fr;gap:6px;align-items:center;padding:3px 0}
+  .field label{margin:0;color:var(--ink);font-size:14px}
+  .field input[type=text]{padding:4px 6px;font-size:14px}
+  .field input:disabled{background:#f1f4f8;color:#8a94a6}
+  tr.row-fail td{background:#fff1ef}
+  tr.fsel td{background:#e6eefc}
+  tr.pickrow{cursor:pointer}
+  iframe.rep{width:100%;height:480px;border:1px solid var(--line);border-radius:6px;background:#fff}
+  @media (max-width:860px){.fields{grid-template-columns:1fr}.field{grid-template-columns:24px 110px 1fr}}
+</style>
+</head>
+<body>
+<div class="banner" role="note">
+  <strong>Live demo: real measurements, re-checked in your browser.</strong>
+  <p>DeliveryQC Studio is a Python command-line tool that uses FFmpeg. The measurements below come from real runs of the tool on five short sample clips generated for this demo. This page re-applies a delivery profile that you can edit to those measurements, using the same pass and fail rules. Black-frame and freeze thresholds are fixed at the tool defaults here, and analysing your own files needs the tool and FFmpeg on your computer. Nothing is uploaded.</p>
+</div>
+<main>
+  <h1>DeliveryQC Studio</h1>
+  <p class="lead">Check trailers, cutscenes and deliverables against a client's delivery spec: container, codec, resolution, frame rate, black and frozen frames, loudness, true peak and subtitles. Edit the profile below and watch each file's result change.</p>
+
+  <section class="card" aria-labelledby="h-prof">
+    <h2 id="h-prof">1. Delivery profile (the YAML the tool reads)</h2>
+    <p class="note" style="margin-top:0">Tick a field to require it, untick to ignore it. Defaults are the profile used for the real report in section 3.</p>
+    <div class="fields" id="fields"></div>
+    <div id="spec-err"></div>
+    <button class="small" id="reset" type="button">Reset profile</button>
+  </section>
+
+  <section class="card" aria-labelledby="h-files">
+    <h2 id="h-files">2. Results per file</h2>
+    <p id="summary" role="status" aria-live="polite" style="margin:0 0 8px"></p>
+    <div class="scroll"><table aria-label="Files"><thead><tr><th>File</th><th>Result</th><th>Failed checks</th></tr></thead><tbody id="files"></tbody></table></div>
+    <h3 id="detail-title"></h3>
+    <div class="scroll"><table aria-label="Checks for the selected file"><thead><tr><th>Check</th><th>Measured</th><th>Expected</th><th>Result</th></tr></thead><tbody id="detail"></tbody></table></div>
+  </section>
+
+  <section class="card" aria-labelledby="h-real">
+    <h2 id="h-real">3. The real report the tool wrote</h2>
+    <p class="note" style="margin-top:0">Output of <span class="mono">python3 deliveryqc.py --spec demo.yaml exports/</span> on the same five clips: summary <b>5 files · 2 passed · 3 failed</b>, exit code 1. Absolute paths in the report are the tool's behaviour.</p>
+    <iframe class="rep" src="real/report.html" title="Real HTML report" sandbox=""></iframe>
+    <p><a class="btn" href="real/report.pdf">Open the PDF report</a> <a class="btn" href="real/demo.yaml">Profile used (YAML)</a></p>
+  </section>
+
+  <section class="card" aria-labelledby="h-media">
+    <h2 id="h-media">Captures from a buyer-style test run</h2>
+    <div class="gallery" id="gallery"></div>
+    <h3>Product video</h3>
+    <video controls preload="none" aria-label="DeliveryQC Studio product video"><source src="media/deliveryqc-studio-main-flow.mp4" type="video/mp4"></video>
+  </section>
+</main>
+<footer>Demo by Dot Tech Solution</footer>
+<script src="app.js"></script>
+</body>
+</html>
