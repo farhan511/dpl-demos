@@ -111,7 +111,7 @@
   }
   $('reset').addEventListener('click', () => { buildForm(); update(); });
 
-  [['01-terminal-batch', 'The command, the summary line and exit status 1'], ['02-report-pass', 'HTML report: a passing master'], ['03-report-frame-rate', 'A 23.976 fps file fails the 24 fps requirement'],
+  [['01-terminal', 'The command, the summary line and exit status 1'], ['02-report-pass', 'HTML report: a passing master'], ['03-report-frame-rate', 'A 23.976 fps file fails the 24 fps requirement'],
    ['04-report-black-freeze', 'Black and freeze detected on a slate'], ['05-report-audio', 'Loudness and peak failures'], ['06-report-subtitles', 'Subtitle overlap found']].forEach(([f, cap]) =>
     $('gallery').append(el('figure', {}, el('a', { href: 'media/' + f + '.png' }, el('img', { src: 'media/' + f + '.png', alt: cap, loading: 'lazy' })), el('figcaption', { text: cap }))));
   buildForm();
