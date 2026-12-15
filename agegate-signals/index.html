@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgeGate Signals Kit: interactive browser demo of the rules engine</title>
+<meta name="description" content="Browser demo of the AgeGate Signals Kit rules engine for Unity. Pick an age signal, edit feature rules and see the allow or deny decisions and events.">
+<link rel="icon" href="data:,">
+<style>
+  *{box-sizing:border-box}
+  :root{--ink:#18212f;--mut:#566277;--line:#d6dce6;--bg:#f1f4f8;--brand:#0b3d91;--ok:#0f6b2f;--bad:#a4161a;--warn:#8a5a00}
+  body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+  .banner{background:var(--brand);color:#fff;padding:14px 20px}
+  .banner strong{font-size:17px}
+  .banner p{margin:4px 0 0;max-width:1000px;color:#e3ecff;font-size:15px}
+  main{max-width:1180px;margin:0 auto;padding:18px 20px 8px}
+  h1{font-size:24px;margin:6px 0 2px}
+  h2{font-size:17px;margin:0 0 10px}
+  h3{font-size:14px;margin:14px 0 6px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+  .lead{color:var(--mut);margin:0 0 14px;max-width:880px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px;min-width:0}
+  label{display:block;font-size:13.5px;color:var(--mut);margin:8px 0 2px}
+  select,input[type=text],input[type=number]{font:inherit;font-size:15px;padding:6px 8px;border:1px solid #9aa5b8;border-radius:6px;background:#fff;color:var(--ink);width:100%;max-width:100%}
+  input[type=checkbox]{width:18px;height:18px;vertical-align:-3px}
+  .inline label,.chk{display:inline-flex;align-items:center;gap:6px;margin:6px 14px 0 0;color:var(--ink);font-size:14.5px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  button{font:inherit;font-size:15px;padding:8px 14px;border-radius:7px;border:1px solid #6b7a92;background:#fff;color:var(--ink);cursor:pointer;margin:4px 6px 4px 0}
+  button.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+  button.small{font-size:13px;padding:4px 9px}
+  button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #7aa7ff;outline-offset:1px}
+  .presets button{font-size:13.5px;padding:5px 10px}
+  table{border-collapse:collapse;width:100%;font-size:14px}
+  th,td{padding:6px 8px;border-bottom:1px solid #e6eaf0;text-align:left;vertical-align:middle}
+  th{background:#f5f7fa;font-weight:600;font-size:13px}
+  td.c,th.c{text-align:center}
+  .scroll{overflow-x:auto}
+  .allow{color:var(--ok);font-weight:600}.deny{color:var(--bad);font-weight:600}
+  td.cur,th.cur{background:#fff6d6}
+  .pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12.5px;font-weight:600}
+  .pill.allow{background:#dff5e5}.pill.deny{background:#fde3e3}
+  .kv{display:grid;grid-template-columns:150px 1fr;gap:4px 10px;font-size:14.5px}
+  .kv dt{color:var(--mut)}.kv dd{margin:0;word-break:break-word}
+  .log{background:#0f1722;color:#d9e2f0;border-radius:8px;padding:10px 12px;font:12.5px/1.5 ui-monospace,Menlo,Consolas,monospace;height:230px;overflow:auto;white-space:pre-wrap;word-break:break-word}
+  .log .t{color:#7f90ab}.log .e{color:#ffb3b3}.log .g{color:#9fe3b0}
+  .issue{font-size:14px;padding:6px 8px;border-radius:6px;margin:4px 0}
+  .issue.Warning{background:#fff1cf}.issue.Info{background:#eaf0fa}.issue.Error{background:#fde3e3}
+  .note{font-size:13.5px;color:var(--mut)}
+  .rulebar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+  .gallery figure{margin:0}.gallery img{width:100%;height:auto;border:1px solid var(--line);border-radius:6px;display:block;background:#0f1722}
+  .gallery figcaption{font-size:13px;color:var(--mut);margin-top:4px}
+  video{width:100%;max-width:880px;border-radius:8px;background:#000;display:block}
+  footer{max-width:1180px;margin:0 auto;padding:0 20px 28px;font-size:13px;color:var(--mut)}
+  footer a{color:var(--brand)}
+  .sr{position:absolute;left:-9999px}
+  @media (max-width:860px){
+    .grid{grid-template-columns:1fr}
+    main{padding:12px}.card{padding:12px}.banner{padding:12px 14px}
+    .kv{grid-template-columns:120px 1fr}
+    .row2{grid-template-columns:1fr}
+  }
+  #rules input[type=text]{min-width:130px}
+</style>
+</head>
+<body>
+<div class="banner" role="note">
+  <strong>Browser demo of the AgeGate rules engine.</strong>
+  <p>The Unity package runs the same rules in-engine. This page is a JavaScript port of the kit's age-bracket, policy and service logic using the kit's sample config. It is not the Unity runtime, and no real platform age signal is requested.</p>
+</div>
+<main>
+  <h1>AgeGate Signals Kit: Unity age signals &amp; rules</h1>
+  <p class="lead">Pick the signal a platform would return, edit the feature rules, then press <b>RefreshAsync()</b>. You get the age bracket, the allow or deny decision for each feature, and the events the service raises. Defaults load the kit's Basic Age Gate sample config (chat, purchases, personalized ads, leaderboards).</p>
+
+  <div class="card presets">
+    <h2>Quick scenarios <span class="note">(Editor simulator presets)</span></h2>
+    <div id="presets"></div>
+  </div>
+
+  <div class="grid">
+    <section class="card" aria-labelledby="h-src">
+      <h2 id="h-src">1. Age signal source</h2>
+      <label for="source">Provider chain (as AgeGateProviders.CreateDefault builds it)</label>
+      <select id="source">
+        <option value="Simulator">Editor Simulator, then Fallback</option>
+        <option value="GooglePlay">Google Play Age Signals (Android), then Fallback</option>
+        <option value="Apple">Apple Declared Age Range (iOS), then Fallback</option>
+        <option value="Fallback">No platform API (Fallback only)</option>
+      </select>
+
+      <div id="src-Simulator" class="src">
+        <div class="row2">
+          <div><label for="sim-bracket">Age bracket</label><select id="sim-bracket"></select></div>
+          <div><label for="sim-status">Verification status</label><select id="sim-status"></select></div>
+        </div>
+        <div class="inline" id="sim-controls"></div>
+        <label for="sim-error">Simulate an error</label><select id="sim-error"></select>
+      </div>
+
+      <div id="src-GooglePlay" class="src" hidden>
+        <div class="row2">
+          <div><label for="gp-status">userStatus</label><select id="gp-status"></select></div>
+          <div><label for="gp-fail">Bridge failure</label><select id="gp-fail"></select></div>
+          <div><label for="gp-lo">ageLower</label><input id="gp-lo" type="number" min="0" placeholder="none"></div>
+          <div><label for="gp-hi">ageUpper</label><input id="gp-hi" type="number" min="0" placeholder="none (or older)"></div>
+        </div>
+        <p class="note">Without a Verified or Supervised status the Play range is ignored, as in the kit.</p>
+      </div>
+
+      <div id="src-Apple" class="src" hidden>
+        <div class="row2">
+          <div><label for="ap-status">Native status</label><select id="ap-status"></select></div>
+          <div><label for="ap-decl">Declaration</label><select id="ap-decl"></select></div>
+          <div><label for="ap-lo">lower</label><input id="ap-lo" type="number" min="0" placeholder="none"></div>
+          <div><label for="ap-hi">upper</label><input id="ap-hi" type="number" min="0" placeholder="none (or older)"></div>
+        </div>
+        <div class="inline" id="ap-controls"></div>
+        <label for="ap-payload">Native bridge payload (editable)</label>
+        <input id="ap-payload" type="text" spellcheck="false">
+      </div>
+
+      <div id="src-Fallback" class="src" hidden><p class="note">The Fallback provider always answers UnsupportedPlatform with an Unknown bracket, so the policy's Unknown rules (or its default) decide.</p></div>
+
+      <h3>Timing</h3>
+      <div class="row2">
+        <div><label for="delay">Provider delay (ms)</label><input id="delay" type="number" min="0" step="100" value="0"></div>
+        <div><label for="opt-timeout">Service timeout (seconds, 0 = none)</label><input id="opt-timeout" type="number" min="0" step="0.5" value="3"></div>
+      </div>
+      <div class="inline">
+        <label class="chk"><input id="never" type="checkbox"> Never answer (to see the timeout)</label>
+        <label class="chk"><input id="opt-cache" type="checkbox" checked> Cache for session</label>
+        <label class="chk"><input id="opt-bg" type="checkbox" checked> Cancel on background</label>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="h-pol">
+      <h2 id="h-pol">2. Feature rules (AgeGatePolicy)</h2>
+      <div class="scroll">
+        <table aria-label="Policy rules">
+          <thead><tr><th>Feature</th><th class="c" title="Under 13">&lt;13</th><th class="c" title="13 to 15">13-15</th><th class="c" title="16 to 17">16-17</th><th class="c" title="18 and over">18+</th><th class="c" title="Unknown bracket (errors, no signal)">Unk</th><th>Effect</th><th><span class="sr">Remove</span></th></tr></thead>
+          <tbody id="rules"></tbody>
+        </table>
+      </div>
+      <div class="rulebar">
+        <button class="small" id="add-rule" type="button">+ Add rule</button>
+        <button class="small" id="reset-rules" type="button">Reset to sample config</button>
+        <label style="display:inline-flex;gap:6px;align-items:center;margin:0 0 0 8px">Default when no rule matches
+          <select id="default-effect" style="width:auto"><option>Deny</option><option>Allow</option></select></label>
+      </div>
+      <p class="note">When rules overlap, Deny wins. Feature ids are trimmed and compared case-insensitively. Rules read the bracket only.</p>
+      <h3>Rule check (PolicyEngine.Validate)</h3>
+      <div id="issues"></div>
+    </section>
+  </div>
+
+  <div class="card">
+    <button class="primary" id="go" type="button">RefreshAsync()</button>
+    <button id="go-force" type="button">RefreshAsync(forceRefresh: true)</button>
+    <button id="bg" type="button">App goes to background</button>
+    <button id="clear" type="button">ClearCache()</button>
+    <span class="note" id="busy" role="status" aria-live="polite"></span>
+  </div>
+
+  <div class="grid">
+    <section class="card" aria-labelledby="h-res">
+      <h2 id="h-res">3. Result and decisions</h2>
+      <dl class="kv" id="result"></dl>
+      <h3>Permissions for this bracket</h3>
+      <div class="scroll"><table aria-label="Permissions"><thead><tr><th>Feature</th><th>Decision</th><th>Reason</th><th class="c">Rules matched</th></tr></thead><tbody id="perms"></tbody></table></div>
+      <h3>Permission table (every bracket)</h3>
+      <div class="scroll"><table aria-label="Permission table"><thead id="matrix-h"></thead><tbody id="matrix"></tbody></table></div>
+    </section>
+    <section class="card" aria-labelledby="h-log">
+      <h2 id="h-log">4. Events</h2>
+      <div class="log" id="log" role="log" aria-live="polite"></div>
+      <p class="note">Mirrors the service's ResultReady event (not raised for cache hits) and the runner's Completed event.</p>
+    </section>
+  </div>
+
+  <section class="card" aria-labelledby="h-vid">
+    <h2 id="h-vid">The Unity add-on in the Editor</h2>
+    <p class="note" style="margin-top:0">Screenshots from Unity 2022.3 with the package and its Basic Age Gate sample. Rules, simulator and runner are the same ones this page ports.</p>
+    <div class="gallery" id="gallery"></div>
+    <h3>Product video</h3>
+    <video controls preload="none" poster="media/cover-1920x1080.jpg" aria-label="AgeGate Signals Kit product video"><source src="media/agegate-signals-kit-demo-1920x1080.mp4" type="video/mp4"></video>
+  </section>
+</main>
+<footer>Demo by Dot Tech Solution · <a href="https://dottechsolution.com.pk">dottechsolution.com.pk</a>. This kit reports what the platform says. It does not make a game legally compliant and is not legal advice.</footer>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

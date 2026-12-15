@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WCAG Token Contrast Auditor</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 12px/1.45 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; color: var(--figma-color-text, #1a1a1a); background: var(--figma-color-bg, #fff); }
+  header, section { padding: 10px 12px; border-bottom: 1px solid var(--figma-color-border, #e2e2e2); }
+  h1 { font-size: 13px; margin: 0 0 8px; }
+  h2 { font-size: 12px; margin: 12px 0 6px; }
+  label { margin-right: 10px; white-space: nowrap; }
+  select, input[type=search] { font: inherit; margin-right: 6px; max-width: 160px; }
+  button { font: inherit; padding: 4px 10px; margin: 2px 4px 2px 0; border-radius: 4px; border: 1px solid var(--figma-color-border-strong, #8c8c8c); background: var(--figma-color-bg, #fff); color: inherit; cursor: pointer; }
+  button.primary { background: var(--figma-color-bg-brand, #0b5cd5); color: var(--figma-color-text-onbrand, #fff); border-color: transparent; }
+  button:disabled { opacity: .5; cursor: default; }
+  button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--figma-color-border-brand-strong, #0b5cd5); outline-offset: 1px; }
+  .row { margin: 4px 0; }
+  .muted { color: var(--figma-color-text-secondary, #5c5c5c); }
+  .sw { display: inline-block; width: 14px; height: 14px; border: 1px solid #767676; border-radius: 2px; vertical-align: -3px; margin-right: 4px; }
+  .finding { display: grid; grid-template-columns: 18px 1fr auto; gap: 6px; padding: 6px 0; border-top: 1px solid var(--figma-color-border, #eee); }
+  .finding .name { font-weight: 600; cursor: pointer; text-decoration: underline; text-decoration-style: dotted; background: none; border: 0; padding: 0; margin: 0; text-align: left; }
+  .ratio { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+  .sev-critical { color: #b00020; } .sev-serious { color: #a34700; } .sev-moderate { color: #6b5900; } .sev-manual { color: #3d4f9f; } .sev-pass { color: #1d6b2f; }
+  table { border-collapse: collapse; width: 100%; } th, td { text-align: left; padding: 4px; border-bottom: 1px solid var(--figma-color-border, #eee); vertical-align: top; }
+  #status { min-height: 16px; }
+  .err { color: #b00020; }
+</style>
+</head>
+<body>
+<header>
+  <h1>WCAG Token Contrast Auditor</h1>
+  <div class="row">
+    <label>Level <select id="level"><option value="AA">AA</option><option value="AAA">AAA</option></select></label>
+    <label>Scope <select id="scope"><option value="document">All pages</option><option value="current-page">Current page</option></select></label>
+  </div>
+  <div class="row">
+    <label><input type="checkbox" id="nonText" checked> Non-text (1.4.11)</label>
+    <label><input type="checkbox" id="includeHidden"> Hidden layers</label>
+    <label><input type="checkbox" id="respectExplicit" checked> Honour pinned frame modes</label>
+  </div>
+  <button class="primary" id="run">Run audit</button>
+  <div id="status" class="muted" role="status" aria-live="polite"></div>
+</header>
+<section id="filters" hidden>
+  <div id="summary" class="row"></div>
+  <div class="row">
+    <label>Page <select id="fPage"><option value="">All</option></select></label>
+    <span id="fModes"></span>
+  </div>
+  <div class="row">
+    <label>Check <select id="fKind"><option value="">All</option><option value="text">Text</option><option value="non-text">Non-text</option></select></label>
+    <label><input type="checkbox" id="fShowPass"> Show passing</label>
+    <input type="search" id="fSearch" placeholder="Search layer, text, token" aria-label="Search findings">
+  </div>
+  <div class="row">
+    <button id="exJson">Export JSON</button><button id="exCsv">Export CSV</button><button id="exHtml">Export HTML</button>
+  </div>
+</section>
+<section id="fix" hidden>
+  <div class="row">
+    <strong>Fix selected</strong>
+    <label><input type="radio" name="strategy" value="token" checked> Fix token value (all uses)</label>
+    <label><input type="radio" name="strategy" value="local"> Detach and fix locally</label>
+  </div>
+  <button id="selectAll">Select all failing</button>
+  <button id="preview">Preview</button>
+  <button class="primary" id="apply" disabled>Apply</button>
+  <button id="revert" disabled>Revert last batch</button>
+  <div id="previewOut"></div>
+</section>
+<section id="results" hidden></section>
+<script>"use strict";
+(() => {
+  var __defProp = Object.defineProperty;
+  var __defProps = Object.defineProperties;
+  var __getOwnPropDescs = Object.getOwnPropertyDescriptors;
+  var __getOwnPropSymbols = Object.getOwnPropertySymbols;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __propIsEnum = Object.prototype.propertyIsEnumerable;
+  var __defNormalProp = (obj, key, value) => key in obj ? __defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+  var __spreadValues = (a, b) => {
+    for (var prop in b || (b = {}))
+      if (__hasOwnProp.call(b, prop))
+        __defNormalProp(a, prop, b[prop]);
+    if (__getOwnPropSymbols)
+      for (var prop of __getOwnPropSymbols(b)) {
+        if (__propIsEnum.call(b, prop))
+          __defNormalProp(a, prop, b[prop]);
+      }
+    return a;
+  };
+  var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
+  var __objRest = (source, exclude) => {
+    var target = {};
+    for (var prop in source)
+      if (__hasOwnProp.call(source, prop) && exclude.indexOf(prop) < 0)
+        target[prop] = source[prop];
+    if (source != null && __getOwnPropSymbols)
+      for (var prop of __getOwnPropSymbols(source)) {
+        if (exclude.indexOf(prop) < 0 && __propIsEnum.call(source, prop))
+          target[prop] = source[prop];
+      }
+    return target;
+  };
+
+  // src/core/contrast.ts
+  function formatRatio(ratio) {
+    return `${(Math.floor(ratio * 100) / 100).toFixed(2)}:1`;
+  }
+
+  // src/audit/audit.ts
+  var SEVERITY_ORDER = ["critical", "serious", "moderate", "manual", "pass"];
+
+  // src/report/report.ts
+  function comboHasModes(comboId2, modes) {
+    const parts = new Map(
+      comboId2.split("|").map((p) => {
+        const i = p.indexOf("=");
+        return [p.slice(0, i), p.slice(i + 1)];
+      })
+    );
+    return Object.entries(modes).every(([col, mode]) => !mode || parts.get(col) === mode);
+  }
+  function filterFindings(findings, f) {
+    var _a;
+    const q = (_a = f.search) == null ? void 0 : _a.trim().toLowerCase();
+    return findings.filter((x) => {
+      var _a2, _b, _c, _d, _e, _f, _g;
+      if (((_a2 = f.pageIds) == null ? void 0 : _a2.length) && !f.pageIds.includes(x.pageId)) return false;
+      if (((_b = f.severities) == null ? void 0 : _b.length) && !f.severities.includes(x.severity)) return false;
+      if (((_c = f.kinds) == null ? void 0 : _c.length) && !f.kinds.includes(x.kind)) return false;
+      if (((_d = f.combinationIds) == null ? void 0 : _d.length) && !x.combinationIds.some((c) => f.combinationIds.includes(c))) return false;
+      if (f.modes && Object.values(f.modes).some(Boolean) && !x.combinationIds.some((c) => comboHasModes(c, f.modes))) return false;
+      if (q) {
+        const hay = [x.nodeName, (_e = x.text) != null ? _e : "", (_f = x.fg.tokenName) != null ? _f : "", (_g = x.bg.tokenName) != null ? _g : "", x.path.join("/"), x.pageName].join(" ").toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }
+  function groupBySeverity(findings) {
+    return SEVERITY_ORDER.map((severity) => ({ severity, findings: findings.filter((f) => f.severity === severity) })).filter(
+      (g) => g.findings.length > 0
+    );
+  }
+  function toJSON(audit2, generatedAt = (/* @__PURE__ */ new Date()).toISOString()) {
+    return JSON.stringify(
+      {
+        tool: "WCAG Token Contrast Auditor",
+        generatedAt,
+        standard: "WCAG 2.2",
+        level: audit2.options.level,
+        summary: audit2.summary,
+        notes: audit2.notes,
+        combinations: audit2.combinations.map((c) => ({ id: c.id, label: c.label })),
+        findings: audit2.findings.map((f) => {
+          const _a = f, { pair: _pair } = _a, rest = __objRest(_a, ["pair"]);
+          void _pair;
+          return __spreadProps(__spreadValues({}, rest), { ratio: Math.floor(f.ratio * 100) / 100 });
+        })
+      },
+      null,
+      2
+    );
+  }
+  function csvCell(v) {
+    let s = v === void 0 || v === null ? "" : String(v);
+    if (/^[=+\-@\t\r]/.test(s)) s = `'${s}`;
+    return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  }
+  var CSV_COLUMNS = [
+    "severity",
+    "status",
+    "kind",
+    "page",
+    "layer",
+    "path",
+    "text",
+    "font_size",
+    "font_weight",
+    "large_text",
+    "combinations",
+    "foreground",
+    "foreground_alpha",
+    "foreground_token",
+    "foreground_binding",
+    "alias_chain",
+    "background",
+    "background_token",
+    "ratio",
+    "required",
+    "passes_aa",
+    "passes_aaa",
+    "instance",
+    "instance_override",
+    "manual_reasons",
+    "warnings",
+    "node_id"
+  ];
+  function toCSV(audit2) {
+    var _a, _b, _c, _d, _e, _f, _g;
+    const rows = [CSV_COLUMNS.join(",")];
+    for (const f of audit2.findings) {
+      rows.push(
+        [
+          f.severity,
+          f.status,
+          f.kind,
+          f.pageName,
+          f.nodeName,
+          f.path.join(" / "),
+          (_a = f.text) != null ? _a : "",
+          (_b = f.fontSize) != null ? _b : "",
+          (_c = f.fontWeight) != null ? _c : "",
+          f.large ? "yes" : "no",
+          f.combinationLabels.join("; "),
+          f.fg.hex,
+          f.fg.alpha,
+          (_d = f.fg.tokenName) != null ? _d : "",
+          f.fg.binding,
+          f.fg.aliasChain.join(" -> "),
+          f.bg.hex,
+          (_e = f.bg.tokenName) != null ? _e : "",
+          (Math.floor(f.ratio * 100) / 100).toFixed(2),
+          f.required,
+          f.passesAA ? "yes" : "no",
+          f.passesAAA ? "yes" : "no",
+          (_g = (_f = f.instance) == null ? void 0 : _f.instanceName) != null ? _g : "",
+          f.instance ? f.instance.overridden ? "yes" : "no" : "",
+          f.manualReasons.join("; "),
+          f.warnings.join("; "),
+          f.nodeId
+        ].map(csvCell).join(",")
+      );
+    }
+    return rows.join("\r\n") + "\r\n";
+  }
+  function escapeHtml(s) {
+    return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  var SEV_LABEL = {
+    critical: "Critical",
+    serious: "Serious",
+    moderate: "Moderate",
+    manual: "Needs manual review",
+    pass: "Passing"
+  };
+  function toHTML(audit2, generatedAt = (/* @__PURE__ */ new Date()).toISOString()) {
+    const e = escapeHtml;
+    const s = audit2.summary;
+    const sections = groupBySeverity(audit2.findings).map((g) => {
+      const rows = g.findings.map(
+        (f) => {
+          var _a, _b;
+          return `<tr>
+<td>${e(f.pageName)}</td>
+<td>${e(f.nodeName)}${f.text ? `<div class="t">${e(truncate(f.text, 80))}</div>` : ""}</td>
+<td>${e(f.kind)}${f.large ? " (large)" : ""}</td>
+<td><span class="sw" style="background:${e(f.fg.hex)}"></span>${e(f.fg.hex)}${f.fg.alpha < 1 ? ` @${f.fg.alpha}` : ""}<div class="t">${e((_a = f.fg.tokenName) != null ? _a : "")}</div></td>
+<td><span class="sw" style="background:${e(f.bg.hex)}"></span>${e(f.bg.hex)}<div class="t">${e((_b = f.bg.tokenName) != null ? _b : "")}</div></td>
+<td>${e(formatRatio(f.ratio))}</td>
+<td>${e(String(f.required))}:1</td>
+<td>${e(f.combinationLabels.join("; "))}</td>
+<td>${e([...f.manualReasons, ...f.warnings].join("; "))}</td>
+</tr>`;
+        }
+      ).join("\n");
+      return `<h2>${e(SEV_LABEL[g.severity])} (${g.findings.length})</h2>
+<table><thead><tr><th>Page</th><th>Layer</th><th>Check</th><th>Foreground</th><th>Background</th><th>Ratio</th><th>Required</th><th>Brand / mode</th><th>Notes</th></tr></thead>
+<tbody>
+${rows}
+</tbody></table>`;
+    }).join("\n");
+    return `<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>WCAG contrast report</title>
+<style>
+body{font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1a1a1a;margin:24px;max-width:1200px}
+table{border-collapse:collapse;width:100%;margin-bottom:24px}th,td{border:1px solid #c8c8c8;padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#f0f0f0}.sw{display:inline-block;width:12px;height:12px;border:1px solid #767676;margin-right:6px;vertical-align:-1px}
+.t{color:#555;font-size:12px}
+</style></head><body>
+<h1>WCAG 2.2 contrast report</h1>
+<p>Generated ${e(generatedAt)}. Target level ${e(audit2.options.level)}. ${s.checks} checks across ${s.combinations} brand/mode combination(s) on ${s.pages} page(s).</p>
+<p>Critical ${s.bySeverity.critical} \xB7 Serious ${s.bySeverity.serious} \xB7 Moderate ${s.bySeverity.moderate} \xB7 Manual review ${s.bySeverity.manual} \xB7 Passing ${s.bySeverity.pass}</p>
+${audit2.notes.map((n) => `<p>${e(n)}</p>`).join("\n")}
+${sections}
+</body></html>
+`;
+  }
+  function truncate(s, n) {
+    return s.length > n ? `${s.slice(0, n - 1)}\u2026` : s;
+  }
+
+  // src/ui/ui.ts
+  var $ = (id) => document.getElementById(id);
+  var SEV_LABEL2 = {
+    critical: "Critical",
+    serious: "Serious",
+    moderate: "Moderate",
+    manual: "Needs manual review",
+    pass: "Passing"
+  };
+  var audit;
+  var collections = [];
+  var selected = /* @__PURE__ */ new Set();
+  var previewed = "";
+  function send(msg) {
+    parent.postMessage({ pluginMessage: msg }, "*");
+  }
+  function el(tag, props = {}, ...children) {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(props)) {
+      if (v === void 0) continue;
+      if (k === "text") e.textContent = v;
+      else e.setAttribute(k, v);
+    }
+    for (const c of children) if (c !== null && c !== void 0) e.append(c);
+    return e;
+  }
+  function swatch(hex) {
+    const s = el("span", { class: "sw", "aria-hidden": "true" });
+    s.style.background = hex;
+    return s;
+  }
+  function status(text, error = false) {
+    const s = $("status");
+    s.textContent = text;
+    s.className = error ? "err" : "muted";
+  }
+  function currentFilter() {
+    var _a;
+    const modes = {};
+    for (const c of collections) {
+      const v = (_a = document.getElementById(`mode-${c.id}`)) == null ? void 0 : _a.value;
+      if (v) modes[c.id] = v;
+    }
+    const kind = $("fKind").value;
+    const showPass = $("fShowPass").checked;
+    return {
+      pageIds: $("fPage").value ? [$("fPage").value] : void 0,
+      modes,
+      kinds: kind ? [kind] : void 0,
+      severities: showPass ? void 0 : ["critical", "serious", "moderate", "manual"],
+      search: $("fSearch").value
+    };
+  }
+  function strategy() {
+    return document.querySelector("input[name=strategy]:checked").value;
+  }
+  function renderSummary() {
+    if (!audit) return;
+    const s = audit.summary;
+    $("summary").textContent = `${s.checks} checks \xB7 ${s.combinations} brand/mode combination(s) \xB7 Critical ${s.bySeverity.critical} \xB7 Serious ${s.bySeverity.serious} \xB7 Moderate ${s.bySeverity.moderate} \xB7 Manual ${s.bySeverity.manual} \xB7 Passing ${s.bySeverity.pass}` + (audit.notes.length ? ` \xB7 ${audit.notes.join(" ")}` : "");
+  }
+  function renderResults() {
+    const root = $("results");
+    root.replaceChildren();
+    if (!audit) return;
+    const list = filterFindings(audit.findings, currentFilter());
+    if (!list.length) {
+      root.append(el("p", { class: "muted", text: "No findings match the filters." }));
+      return;
+    }
+    for (const g of groupBySeverity(list)) {
+      root.append(el("h2", { class: `sev-${g.severity}`, text: `${SEV_LABEL2[g.severity]} (${g.findings.length})` }));
+      for (const f of g.findings) root.append(renderFinding(f));
+    }
+  }
+  function renderFinding(f) {
+    const cb = el("input", { type: "checkbox", "aria-label": `Select ${f.nodeName}` });
+    cb.checked = selected.has(f.id);
+    cb.disabled = f.status !== "fail";
+    cb.addEventListener("change", () => {
+      if (cb.checked) selected.add(f.id);
+      else selected.delete(f.id);
+      invalidatePreview();
+    });
+    const name = el("button", { class: "name", text: f.nodeName, title: "Select layer in canvas" });
+    name.addEventListener("click", () => send({ type: "select", nodeId: f.nodeId }));
+    const fgToken = f.fg.tokenName ? ` ${f.fg.binding === "inferred" ? "\u2248 " : ""}${f.fg.tokenName}` : "";
+    const bgToken = f.bg.tokenName ? ` ${f.bg.binding === "inferred" ? "\u2248 " : ""}${f.bg.tokenName}` : "";
+    const details = el(
+      "div",
+      {},
+      name,
+      el("span", { class: "muted", text: `  ${f.pageName} \u203A ${f.path.join(" \u203A ")}` }),
+      f.text ? el("div", { text: `\u201C${f.text.length > 70 ? f.text.slice(0, 69) + "\u2026" : f.text}\u201D ${f.fontSize}px/${f.fontWeight}${f.large ? " (large)" : ""}` }) : null,
+      el(
+        "div",
+        {},
+        swatch(f.fg.hex),
+        `${f.fg.hex}${f.fg.alpha < 1 ? ` @${f.fg.alpha}` : ""}${fgToken}`,
+        f.fg.aliasChain.length > 1 ? el("span", { class: "muted", text: ` (${f.fg.aliasChain.join(" \u2192 ")})` }) : null,
+        "  on  ",
+        swatch(f.bg.hex),
+        `${f.bg.hex}${bgToken}`
+      ),
+      el("div", { class: "muted", text: f.combinationLabels.join("; ") }),
+      f.instance ? el("div", { class: "muted", text: `In instance \u201C${f.instance.instanceName}\u201D${f.instance.overridden ? " (overridden)" : ""}` }) : null,
+      ...[...f.manualReasons, ...f.warnings].map((r) => el("div", { class: "muted", text: `\u2022 ${r}` }))
+    );
+    const ratio = el("div", { class: "ratio" }, el("strong", { text: formatRatio(f.ratio) }), el("div", { class: "muted", text: `needs ${f.required}:1` }));
+    return el("div", { class: "finding" }, cb, details, ratio);
+  }
+  function renderFilters(pages) {
+    const page = $("fPage");
+    page.replaceChildren(el("option", { value: "", text: "All" }), ...pages.map((p) => el("option", { value: p.id, text: p.name })));
+    const modes = $("fModes");
+    modes.replaceChildren(
+      ...collections.map((c) => {
+        const s = el("select", { id: `mode-${c.id}` }, el("option", { value: "", text: "All" }), ...c.modes.map((m) => el("option", { value: m.modeId, text: m.name })));
+        s.addEventListener("change", renderResults);
+        return el("label", {}, `${c.name} `, s);
+      })
+    );
+  }
+  function invalidatePreview() {
+    previewed = "";
+    $("apply").disabled = true;
+    $("previewOut").replaceChildren();
+  }
+  function previewKey() {
+    return `${strategy()}|${[...selected].sort().join(",")}`;
+  }
+  function renderPreview(msg) {
+    const out = $("previewOut");
+    out.replaceChildren();
+    const { plan } = msg;
+    if (plan.changes.length) {
+      const rows = plan.changes.map(
+        (c) => {
+          var _a, _b;
+          return el(
+            "tr",
+            {},
+            el("td", { text: c.kind === "token" ? `${(_a = c.variableName) != null ? _a : ""}${c.modeName ? ` (${c.modeName})` : ""}` : `${(_b = c.nodeName) != null ? _b : ""} (local)` }),
+            el("td", {}, swatch(c.beforeHex), c.beforeHex),
+            el("td", {}, swatch(c.afterHex), c.afterHex),
+            el("td", { text: `\u0394L ${c.deltaL.toFixed(3)} ${c.direction}` }),
+            el("td", { class: "ratio", text: `${formatRatio(c.minRatioBefore)} \u2192 ${formatRatio(c.minRatioAfter)}` }),
+            el("td", { class: "muted", text: c.notes.join(" ") })
+          );
+        }
+      );
+      out.append(
+        el(
+          "table",
+          {},
+          el("thead", {}, el("tr", {}, ...["Target", "Before", "After", "Change", "Min ratio", "Notes"].map((h) => el("th", { text: h })))),
+          el("tbody", {}, ...rows)
+        )
+      );
+    }
+    out.append(el("p", { text: `Fixes ${msg.fixed} check(s). ${msg.stillFailing} still failing after this batch.` }));
+    if (msg.regressions.length) {
+      out.append(el("p", { class: "err", text: `Warning: ${msg.regressions.length} currently passing check(s) would fail.` }));
+    }
+    for (const u of plan.unfixable) out.append(el("div", { class: "muted", text: `Not fixable here: ${u.reason}` }));
+    const applicable = plan.changes.length > 0 && msg.regressions.length === 0;
+    previewed = applicable ? previewKey() : "";
+    $("apply").disabled = !applicable;
+  }
+  function download(name, mime, body) {
+    const url = URL.createObjectURL(new Blob([body], { type: mime }));
+    const a = el("a", { href: url, download: name });
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1e3);
+  }
+  window.onmessage = (event) => {
+    const msg = event.data.pluginMessage;
+    if (!msg) return;
+    switch (msg.type) {
+      case "progress":
+        status(msg.message);
+        break;
+      case "error":
+        status(msg.message, true);
+        break;
+      case "audit":
+        audit = msg.result;
+        collections = msg.collections;
+        for (const id of [...selected]) if (!audit.findings.some((f) => f.id === id && f.status === "fail")) selected.delete(id);
+        status("Audit complete.");
+        $("filters").hidden = false;
+        $("fix").hidden = false;
+        $("results").hidden = false;
+        renderFilters(msg.pages);
+        renderSummary();
+        renderResults();
+        invalidatePreview();
+        break;
+      case "preview":
+        renderPreview(msg);
+        break;
+      case "applied":
+        if (msg.partial) {
+          status(
+            `A fix failed and ${msg.applied} change(s) could not be rolled back and are still in the file. Use Revert last batch or Cmd/Ctrl+Z. ${msg.errors.map((e) => e.message).join("; ")}`,
+            true
+          );
+        } else if (msg.rolledBack || msg.errors.length) {
+          status(`Not applied, nothing changed: ${msg.errors.map((e) => e.message).join("; ")}`, true);
+        } else {
+          status(`Applied ${msg.applied} change(s). Cmd/Ctrl+Z undoes the batch.`);
+        }
+        $("revert").disabled = !msg.canRevert;
+        selected.clear();
+        break;
+      case "reverted":
+        status(msg.errors.length ? `Reverted ${msg.reverted}; errors: ${msg.errors.join("; ")}` : `Reverted ${msg.reverted} change(s).`, msg.errors.length > 0);
+        $("revert").disabled = !msg.canRevert;
+        break;
+    }
+  };
+  $("run").addEventListener("click", () => {
+    send({
+      type: "run-audit",
+      scope: $("scope").value,
+      options: {
+        level: $("level").value,
+        nonText: $("nonText").checked,
+        includeHidden: $("includeHidden").checked,
+        respectExplicitModes: $("respectExplicit").checked
+      }
+    });
+  });
+  for (const id of ["fPage", "fKind", "fShowPass"]) $(id).addEventListener("change", renderResults);
+  $("fSearch").addEventListener("input", renderResults);
+  document.querySelectorAll("input[name=strategy]").forEach((r) => r.addEventListener("change", invalidatePreview));
+  $("selectAll").addEventListener("click", () => {
+    if (!audit) return;
+    for (const f of filterFindings(audit.findings, currentFilter())) if (f.status === "fail") selected.add(f.id);
+    invalidatePreview();
+    renderResults();
+  });
+  $("preview").addEventListener("click", () => {
+    if (!selected.size) return status("Select failing findings first.", true);
+    send({ type: "preview", findingIds: [...selected], strategy: strategy() });
+  });
+  $("apply").addEventListener("click", () => {
+    if (previewed !== previewKey()) return status("Preview the current selection before applying.", true);
+    send({ type: "apply", findingIds: [...selected], strategy: strategy() });
+    invalidatePreview();
+  });
+  $("revert").addEventListener("click", () => send({ type: "revert" }));
+  $("exJson").addEventListener("click", () => audit && download("wcag-contrast-report.json", "application/json", toJSON(audit)));
+  $("exCsv").addEventListener("click", () => audit && download("wcag-contrast-report.csv", "text/csv", toCSV(audit)));
+  $("exHtml").addEventListener("click", () => audit && download("wcag-contrast-report.html", "text/html", toHTML(audit)));
+})();
+</script>
+</body>
+</html>

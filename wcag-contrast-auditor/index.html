@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>WCAG Token Contrast Auditor: live demo (Figma plugin)</title>
+<meta name="description" content="Live demo of the WCAG Token Contrast Auditor Figma plugin UI running in the browser with sample design tokens.">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#1b2430;background:#eef1f5}
+  .banner{background:#0b3d91;color:#fff;padding:14px 20px}
+  .banner strong{font-size:17px}
+  .banner p{margin:4px 0 0;max-width:980px;color:#e3ecff;font-size:15px}
+  .wrap{max-width:1120px;margin:0 auto;padding:20px;display:grid;grid-template-columns:540px 1fr;gap:24px;align-items:start}
+  h1{font-size:22px;margin:0 0 4px}
+  h2{font-size:16px;margin:0 0 8px}
+  .plugin-frame{border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 6px 24px rgba(15,30,60,.18);border:1px solid #cfd6e0}
+  .plugin-bar{background:#2c2c2c;color:#fff;font-size:13px;padding:7px 12px;display:flex;justify-content:space-between;align-items:center}
+  .plugin-bar span{opacity:.75}
+  iframe{display:block;width:100%;height:680px;border:0;background:#fff}
+  .panel{background:#fff;border:1px solid #d7dde6;border-radius:10px;padding:16px;margin-bottom:16px}
+  .panel p,.panel li{font-size:14.5px;color:#334155}
+  .panel ol{padding-left:20px;margin:6px 0}
+  table{border-collapse:collapse;width:100%;font-size:13px}
+  th{text-align:left;background:#f1f4f8;padding:6px 8px;border-bottom:1px solid #d7dde6}
+  td{padding:5px 8px;border-bottom:1px solid #edf0f4;vertical-align:middle}
+  tr.modes td{font-weight:600;color:#5b6676;font-size:12px}
+  td.alias{color:#5b6676;font-style:italic}
+  .sw{display:inline-block;width:14px;height:14px;border:1px solid #767676;border-radius:3px;vertical-align:-3px;margin-right:6px}
+  #selected{min-height:20px;font-size:13px;color:#5b6676;margin-top:6px}
+  button.reset{font:inherit;font-size:14px;padding:6px 12px;border-radius:6px;border:1px solid #8c97a8;background:#fff;cursor:pointer}
+  button.reset:focus-visible{outline:2px solid #0b5cd5;outline-offset:2px}
+  .toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(80px);background:#1f2937;color:#fff;padding:10px 16px;border-radius:8px;font-size:14px;opacity:0;transition:.25s;max-width:92vw;z-index:10}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .toast.bad{background:#9b1c1c}
+  footer{max-width:1120px;margin:0 auto;padding:0 20px 28px;font-size:13px;color:#5b6676}
+  footer a{color:#0b3d91}
+  @media (max-width:900px){
+    .wrap{grid-template-columns:1fr;padding:12px;gap:16px}
+    iframe{height:78vh;min-height:560px}
+    .banner{padding:12px 14px}
+    .panel{padding:12px;overflow-x:auto}
+  }
+</style>
+</head>
+<body>
+<div class="banner" role="note">
+  <strong>Live demo:</strong> the WCAG Token Contrast Auditor plugin UI running with sample tokens.
+  <p>In Figma it reads your file's variables and layers. Here the plugin's real interface and audit engine run in your browser against a small sample file (Theme: Light and Dark, Brand: Acme and Globex), so you can audit, preview and apply fixes safely. Nothing is uploaded.</p>
+</div>
+<div class="wrap">
+  <main>
+    <h1>Try the plugin</h1>
+    <p style="margin:0 0 12px;color:#334155;font-size:15px">Press <b>Run audit</b>, tick failing findings, press <b>Select all failing</b> and <b>Preview</b> to see before and after colours with the new contrast ratios, then <b>Apply</b>. Use <b>Revert last batch</b> to undo.</p>
+    <div class="plugin-frame">
+      <div class="plugin-bar"><b>WCAG Token Contrast Auditor</b><span>plugin window (sample file)</span></div>
+      <iframe id="plugin" src="plugin-ui.html" title="WCAG Token Contrast Auditor plugin interface"></iframe>
+    </div>
+    <div id="selected" role="status" aria-live="polite"></div>
+  </main>
+  <aside>
+    <div class="panel">
+      <h2>What to look for</h2>
+      <ol>
+        <li><b>Audit:</b> WCAG 2.2 text contrast (1.4.3 / 1.4.6) and non-text contrast (1.4.11), checked for every brand and mode combination (4 here).</li>
+        <li><b>Results:</b> grouped by severity, with alias chains such as <i>theme/link → brand/primary</i>. Filter by page, mode, check type or search.</li>
+        <li><b>Remediation:</b> choose <i>Fix token value</i> (all uses) or <i>Detach and fix locally</i>. The preview shows OKLCH-based colour changes and blocks any fix that would make a passing check fail.</li>
+        <li><b>Reports:</b> export JSON, CSV or HTML.</li>
+      </ol>
+    </div>
+    <div class="panel">
+      <h2>Sample file tokens (live)</h2>
+      <p style="margin:0 0 8px">These values change when you press Apply or Revert.</p>
+      <table aria-label="Sample design tokens"><tbody id="tokens"></tbody></table>
+      <p style="margin:10px 0 0"><button class="reset" id="reset" type="button">Reset sample file</button></p>
+    </div>
+    <div class="panel">
+      <h2>About this demo</h2>
+      <p>The plugin's interface and its audit and remediation code are the same code that ships in the plugin. Only Figma itself is replaced by a small in-browser stand-in that supplies the sample file. In Figma, the plugin reads your own document and writes fixes as one undo step.</p>
+    </div>
+  </aside>
+</div>
+<footer>Demo by Dot Tech Solution · <a href="https://dottechsolution.com.pk">dottechsolution.com.pk</a></footer>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="demo.js"></script>
+</body>
+</html>
